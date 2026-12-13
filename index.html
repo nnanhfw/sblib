@@ -1,0 +1,984 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sblib</title>
+<meta name="claude:search" content="Thư viện học tập cá nhân dạng LMS về làm dự án dev và automation: kiến trúc hệ thống, dữ liệu, bảo mật, công cụ và AI. Mỗi bài khoảng 30 phút gồm vấn đề thực tế, khái niệm, ví dụ, tự kiểm tra và nguồn. Có cheatsheet, sổ tay ghi chú và tab 80/20 với các môn học sâu như Cybersecurity. Giao diện thanh mục lục bên trái, nội dung đọc bên phải.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: sidebar mục lục bên trái, vùng đọc ~70 ký tự bên phải. Giao diện để đọc lâu, ít trang trí. */
+:root {
+  --bg: #f4f6f5;
+  --surface: #ffffff;
+  --ink: #1b2a2f;
+  --muted: #5b6b70;
+  --line: #d9e1df;
+  --accent: #116466;
+  --accent-soft: #e2efee;
+  --review: #a35a00;
+  --review-soft: #fbefdc;
+  --done: #2f7d3b;
+  --done-soft: #e3f2e5;
+  --bad: #b3261e;
+  --bad-soft: #fbe5e3;
+  --practice-bg: #f1f0ea;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Be Vietnam Pro", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12191b; --surface: #1a2326; --ink: #e3ebea; --muted: #9aabaf; --line: #2c3a3d;
+    --accent: #5fbcb8; --accent-soft: #1d3434; --review: #e9a54a; --review-soft: #3a2c17;
+    --done: #79c587; --done-soft: #1c3221; --bad: #f08a80; --bad-soft: #3d1f1c; --practice-bg: #20292b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12191b; --surface: #1a2326; --ink: #e3ebea; --muted: #9aabaf; --line: #2c3a3d;
+  --accent: #5fbcb8; --accent-soft: #1d3434; --review: #e9a54a; --review-soft: #3a2c17;
+  --done: #79c587; --done-soft: #1c3221; --bad: #f08a80; --bad-soft: #3d1f1c; --practice-bg: #20292b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.25; text-wrap: balance; margin: 0; }
+
+.app { display: grid; grid-template-columns: 310px 1fr; height: 100%; }
+.side { border-right: 1px solid var(--line); background: var(--surface); overflow-y: auto; display: flex; flex-direction: column; }
+.side-head { padding: 18px 18px 10px; display: flex; flex-direction: column; gap: 10px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 2; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; text-decoration: none; color: var(--ink); }
+.brand small { display: block; font-family: var(--font-body); font-weight: 400; font-size: .78rem; color: var(--muted); }
+.search { width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); font: inherit; font-size: .9rem; }
+.filters { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: transparent; border-radius: 999px; padding: 2px 10px; font-size: .78rem; cursor: pointer; color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.toc { padding: 8px 10px 24px; display: flex; flex-direction: column; gap: 14px; }
+.toc-track > .tt { font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 8px 4px; font-weight: 600; }
+.toc-mod { display: flex; flex-direction: column; }
+.toc-mod > a, .toc-mod > span { display: flex; gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 6px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: .9rem; }
+.toc-mod > span { color: var(--muted); font-weight: 500; }
+.toc-mod .code { font-family: var(--font-mono); font-size: .75rem; color: var(--accent); min-width: 22px; }
+.toc-mod > span .code { color: var(--muted); }
+.soon { font-size: .68rem; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; margin-left: auto; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.toc-les { display: flex; gap: 8px; align-items: baseline; padding: 4px 8px 4px 38px; text-decoration: none; color: var(--ink); font-size: .86rem; border-radius: 6px; line-height: 1.4; }
+.toc-les:hover, .toc-mod > a:hover { background: var(--accent-soft); }
+.toc-les.active { background: var(--accent-soft); font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; border: 1.5px solid var(--muted); flex: none; transform: translateY(1px); }
+.dot.done { background: var(--done); border-color: var(--done); }
+.dot.review { background: var(--review); border-color: var(--review); }
+.side-foot { margin-top: auto; padding: 12px 18px; border-top: 1px solid var(--line); font-size: .76rem; color: var(--muted); }
+
+.main { overflow-y: auto; }
+.topbar { display: none; }
+.page { max-width: 760px; margin: 0 auto; padding: 36px 24px 80px; display: flex; flex-direction: column; gap: 28px; }
+.crumb { font-size: .82rem; color: var(--muted); display: flex; gap: 6px; flex-wrap: wrap; }
+.crumb a { color: var(--muted); }
+.meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: .8rem; }
+.pill { border-radius: 999px; padding: 2px 10px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.pill.lv-Practical { background: var(--review-soft); color: var(--review); }
+.pill.st-done { background: var(--done-soft); color: var(--done); }
+.pill.st-review { background: var(--review-soft); color: var(--review); }
+h1 { font-size: 2rem; }
+.lead { font-size: 1.05rem; color: var(--muted); max-width: 65ch; }
+section.block { display: flex; flex-direction: column; gap: 12px; }
+section.block > h2 { font-size: 1.3rem; padding-bottom: 6px; border-bottom: 1px solid var(--line); display: flex; gap: 10px; align-items: baseline; }
+section.block > h2 .n { font-family: var(--font-mono); font-size: .8rem; color: var(--accent); }
+.prose { max-width: 68ch; }
+.prose h3 { font-size: 1.1rem; margin: 22px 0 8px; }
+.prose h4 { font-size: 1rem; margin: 12px 0 6px; }
+.prose p { margin: 0 0 12px; }
+.prose ul, .prose ol { margin: 0 0 12px; padding-left: 22px; }
+.prose li { margin-bottom: 4px; }
+.prose pre { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto; margin: 0 0 12px; }
+.prose code { font-family: var(--font-mono); font-size: .84em; }
+.prose :not(pre) > code { background: var(--accent-soft); padding: 1px 5px; border-radius: 4px; }
+.problem { background: var(--surface); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; }
+.practice { background: var(--practice-bg); border-radius: 8px; padding: 12px 16px 4px; margin: 12px 0; position: relative; }
+.seealso { border: 1px solid var(--line); border-left: 3px solid var(--accent, #1f6f6b); background: var(--surface); border-radius: 8px; padding: 10px 14px 2px; margin: 0 0 16px; }
+.seealso::before { content: "Đã học ở bài khác · không viết lại ở đây"; display: block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+.practice::before { content: "Kinh nghiệm làm nghề · không phải trích nguồn"; display: block; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+.table-wrap { overflow-x: auto; margin: 0 0 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; line-height: 1.45; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--accent-soft); font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+.ref { border: none; background: none; padding: 0 1px; color: var(--accent); font-size: .74em; vertical-align: super; cursor: pointer; font-weight: 600; }
+.concepts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.concept { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.concept b { font-family: var(--font-mono); font-size: .84rem; color: var(--accent); font-weight: 500; }
+.concept i { font-style: normal; font-weight: 600; font-size: .9rem; }
+.concept span { font-size: .86rem; color: var(--muted); line-height: 1.45; }
+.mistakes { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.mistakes li { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 0 8px 8px 0; padding: 8px 12px; font-size: .93rem; }
+.tpl { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); overflow: hidden; }
+.tpl-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: .92rem; }
+.tpl pre { margin: 0; padding: 12px; font-family: var(--font-mono); font-size: .8rem; line-height: 1.55; white-space: pre-wrap; max-height: 360px; overflow: auto; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-size: .86rem; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.btn.on-done { background: var(--done-soft); border-color: var(--done); color: var(--done); }
+.btn.on-review { background: var(--review-soft); border-color: var(--review); color: var(--review); }
+.quiz { display: flex; flex-direction: column; gap: 14px; }
+.q { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.q-title { font-weight: 600; }
+.opts { display: flex; flex-direction: column; gap: 6px; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 7px 10px; cursor: pointer; font-size: .92rem; }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt.correct { background: var(--done-soft); border-color: var(--done); }
+.opt.wrong { background: var(--bad-soft); border-color: var(--bad); }
+.opt:disabled { cursor: default; }
+.explain { font-size: .88rem; color: var(--muted); }
+.score { font-weight: 600; }
+.sources ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; font-size: .9rem; }
+.sources li.flash { background: var(--accent-soft); border-radius: 4px; }
+.src-pub { color: var(--muted); }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.actions .spacer { flex: 1; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--ink); }
+a.card:hover { border-color: var(--accent); }
+.card.off { opacity: .72; }
+.card .code { font-family: var(--font-mono); font-size: .78rem; color: var(--accent); }
+.card .t { font-weight: 600; line-height: 1.35; }
+.card .s { font-size: .82rem; color: var(--muted); }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--done); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.stat b { display: block; font-size: 1.5rem; font-family: var(--font-display); font-variant-numeric: tabular-nums; }
+.stat span { font-size: .82rem; color: var(--muted); }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.row { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; text-decoration: none; color: var(--ink); }
+a.row:hover { border-color: var(--accent); }
+.row .code { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); min-width: 40px; }
+.row .min { margin-left: auto; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.note { font-size: .86rem; color: var(--muted); }
+.hit mark { background: var(--review-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
+.empty { padding: 18px; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); }
+.gl-row { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.gl-row b { font-family: var(--font-mono); font-size: .86rem; color: var(--accent); font-weight: 500; }
+.gl-row a { font-size: .8rem; }
+.toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 8px; font-size: .86rem; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
+
+.tabs { display: flex; gap: 2px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 3px; }
+.tabs a { flex: 1 1 auto; text-align: center; padding: 5px 4px; border-radius: 6px; text-decoration: none; color: var(--muted); font-size: .8rem; font-weight: 500; white-space: nowrap; }
+.tabs a[aria-current="page"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,.08); font-weight: 600; }
+
+.keypoints { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; counter-reset: kp; }
+.keypoints li { counter-increment: kp; display: grid; grid-template-columns: 26px 1fr; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font-size: .94rem; }
+.keypoints li::before { content: counter(kp); font-family: var(--font-mono); font-size: .78rem; color: var(--accent); font-weight: 500; padding-top: 2px; }
+
+.cs-mod { display: flex; flex-direction: column; gap: 14px; }
+.cs-les { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; break-inside: avoid; }
+.cs-les h3 { font-size: 1rem; display: flex; gap: 8px; align-items: baseline; }
+.cs-les h3 a { text-decoration: none; color: var(--ink); }
+.cs-les h3 .code { font-family: var(--font-mono); font-size: .76rem; color: var(--accent); }
+.cs-les ul { margin: 0; padding-left: 18px; font-size: .9rem; line-height: 1.55; display: flex; flex-direction: column; gap: 4px; }
+.cs-terms { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg { display: inline-flex; gap: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; align-self: flex-start; }
+.seg a { padding: 6px 12px; border-radius: 7px; text-decoration: none; color: var(--muted); font-size: .88rem; }
+.seg a[aria-current="page"] { background: var(--accent); color: #fff; }
+.ts-jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.ts-jump a { text-decoration: none; }
+.ts { display: flex; flex-direction: column; gap: 12px; scroll-margin-top: 16px; }
+.ts-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ts-meta { font-size: .82rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.ts-meta a { color: var(--muted); }
+.ts table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.ts th, .ts td { text-align: left; vertical-align: top; padding: 7px 10px; border-bottom: 1px solid var(--line); }
+.ts th { font-size: .78rem; color: var(--muted); font-weight: 600; }
+.ts td:first-child { font-family: var(--font-mono); font-size: .8rem; white-space: pre-wrap; word-break: break-word; width: 42%; }
+.ts td:last-child { color: var(--muted); }
+.ts h3 { font-size: .95rem; margin-top: 4px; }
+.rm-hero { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.rm-hero .rm-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.rm-core { display: flex; flex-direction: column; gap: 6px; }
+.rm-core .row.done span:nth-child(2) { text-decoration: line-through; color: var(--muted); }
+.rm-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rm-tags a { text-decoration: none; }
+.rm-steps { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; line-height: 1.55; }
+.st { font-family: var(--font-mono); font-size: .72rem; margin-left: 4px; }
+.st.done { color: var(--accent); } .st.review { color: #b45309; }
+.term { font-size: .78rem; border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; background: var(--bg); cursor: help; }
+.term b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.toolbar input { flex: 1; min-width: 180px; }
+
+.nb-list { display: flex; flex-direction: column; gap: 10px; }
+.nb-item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.nb-item h3 { font-size: 1rem; font-family: var(--font-body); font-weight: 600; }
+.nb-item .body { white-space: pre-wrap; font-size: .92rem; }
+.nb-meta { font-size: .78rem; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tag { font-size: .7rem; border-radius: 4px; padding: 0 6px; background: var(--review-soft); color: var(--review); font-weight: 600; }
+
+.fab { position: fixed; right: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; border: none; background: var(--accent); color: var(--surface); display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.22); z-index: 30; }
+.fab:hover { filter: brightness(1.08); }
+.fab[aria-expanded="true"] { background: var(--ink); }
+.note-panel { position: fixed; right: 20px; bottom: 80px; width: min(360px, calc(100vw - 32px)); max-height: min(560px, calc(100vh - 110px)); display: flex; flex-direction: column; background: #fdf6c9; color: #2b2a1f; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.28); z-index: 30; overflow: hidden; }
+.note-panel[hidden] { display: none; }
+.np-head { display: flex; gap: 8px; align-items: center; padding: 10px 12px; border-bottom: 1px solid rgba(0,0,0,.1); font-weight: 600; font-size: .92rem; }
+.np-head .grow { flex: 1; }
+.np-btn { border: 1px solid rgba(0,0,0,.18); background: rgba(255,255,255,.55); color: #2b2a1f; border-radius: 6px; padding: 4px 10px; font-size: .82rem; cursor: pointer; text-decoration: none; }
+.np-btn:hover { background: #fff; }
+.np-btn.primary { background: #2b2a1f; color: #fdf6c9; border-color: #2b2a1f; }
+.np-btn.danger { color: #9b1c14; border-color: rgba(155,28,20,.4); }
+.np-body { padding: 10px 12px 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.np-body input[type=text], .np-body textarea { width: 100%; border: 1px solid rgba(0,0,0,.15); background: rgba(255,255,255,.6); color: #2b2a1f; border-radius: 6px; padding: 7px 9px; font: inherit; font-size: .9rem; }
+.np-body input[type=text] { font-weight: 600; }
+.np-body textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+.np-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.np-row .grow { flex: 1; }
+.np-ctx { font-size: .76rem; color: #6b6750; }
+.np-item { text-align: left; border: 1px solid rgba(0,0,0,.1); background: rgba(255,255,255,.45); border-radius: 6px; padding: 7px 9px; cursor: pointer; display: flex; flex-direction: column; gap: 1px; color: #2b2a1f; }
+.np-item:hover { background: #fff; }
+.np-item b { font-size: .88rem; }
+.np-item span { font-size: .74rem; color: #6b6750; }
+.np-empty { font-size: .84rem; color: #6b6750; padding: 6px 0; }
+.np-label { font-size: .8rem; display: flex; gap: 6px; align-items: center; }
+
+@media (max-width: 860px) {
+  .app { grid-template-columns: 1fr; }
+  .side { position: fixed; inset: 0 auto 0 0; width: min(320px, 88vw); z-index: 20; transform: translateX(-100%); box-shadow: 0 0 30px rgba(0,0,0,.25); }
+  .side.open { transform: none; }
+  .topbar { display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
+  .topbar .brand { font-size: 1rem; }
+  .page { padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; }
+  .gl-row { grid-template-columns: 1fr; gap: 2px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="side" id="side" aria-label="Mục lục">
+    <div class="side-head">
+      <a class="brand" href="#">sblib<small>Kiến thức để nhận dự án dev và automation</small></a>
+      <div class="tabs" role="navigation" aria-label="Khu vực">
+        <a href="#" data-tab="home">Bài học</a>
+        <a href="#cheatsheet" data-tab="cheatsheet">Cheatsheet</a>
+        <a href="#so-tay" data-tab="so-tay">Sổ tay</a>
+        <a href="#8020" data-tab="8020">80/20</a>
+      </div>
+      <label for="q" class="note" style="margin:0">Tìm trong bài đã có</label>
+      <input id="q" class="search" type="search" placeholder="Ví dụ: acceptance criteria, toil…" autocomplete="off">
+      <div class="filters" role="group" aria-label="Lọc bài học">
+        <button class="chip" data-f="all" aria-pressed="true">Tất cả</button>
+        <button class="chip" data-f="todo" aria-pressed="false">Chưa học</button>
+        <button class="chip" data-f="review" aria-pressed="false">Cần ôn</button>
+        <button class="chip" data-f="done" aria-pressed="false">Đã học</button>
+      </div>
+    </div>
+    <div class="toc" id="toc"></div>
+    <div class="side-foot"><span id="saveState">Đang kiểm tra nơi lưu tiến độ…</span></div>
+  </nav>
+  <main class="main" id="main">
+    <div class="topbar"><button class="btn" id="menuBtn" aria-controls="side" aria-expanded="false">Mục lục</button><a class="brand" href="#">sblib</a></div>
+    <div class="page" id="page"></div>
+  </main>
+</div>
+<button class="fab" id="fab" aria-label="Ghi chú" aria-expanded="false" aria-controls="notePanel" title="Ghi chú (N)">
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 3h10l4 4v14H5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M15 3v4h4M8.5 11h7M8.5 14.5h7M8.5 18h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+</button>
+<div class="note-panel" id="notePanel" role="dialog" aria-label="Ghi chú" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="content/curriculum.js"></script>
+<script src="content/tools.js"></script>
+<script>
+(function () {
+  "use strict";
+  const LMS = window.LMS;
+  const C = LMS.curriculum;
+  const $ = (s, r) => (r || document).querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  let filter = "all";
+  let query = "";
+
+  /* ---------- Nạp nội dung module (mỗi module một file) ---------- */
+  const allMods = C.tracks.flatMap(t => t.modules.map(m => Object.assign({ track: t }, m)));
+  let pending = 0;
+  allMods.filter(m => m.file).forEach(m => {
+    pending++;
+    const s = document.createElement("script");
+    s.src = "content/" + m.file;
+    s.onload = s.onerror = () => { pending--; render(); };
+    document.body.appendChild(s);
+  });
+
+  const built = id => LMS.modules[id];
+  const lessonsOf = () => allMods.filter(m => built(m.id)).flatMap(m => built(m.id).lessons.map((l, i) => ({ mod: built(m.id), meta: m, l, i })));
+  const findLesson = id => lessonsOf().find(x => x.l.id === id);
+  /* Tab 80/20: track có tab: "8020" chỉ hiện ở tab đó, không lẫn vào trang chủ */
+  const metaOf = id => allMods.find(m => m.id === id);
+  const tabOfMod = id => { const m = metaOf(id); return m && m.track.tab ? m.track.tab : "home"; };
+  function tabOfRoute(r) {
+    if (r === "cheatsheet" || r === "thuat-ngu" || r.startsWith("bang-tra")) return "cheatsheet";
+    if (r === "so-tay") return "so-tay";
+    if (r === "8020") return "8020";
+    const x = findLesson(r);
+    if (x) return tabOfMod(x.meta.id);
+    if (metaOf(r)) return tabOfMod(r);
+    return "home";
+  }
+  const rootCrumb = modId => tabOfMod(modId) === "8020" ? `<a href="#8020">80/20</a>` : `<a href="#">Trang chủ</a>`;
+
+  /* ---------- Tiến độ: tài khoản (db) nếu có, không thì trình duyệt ---------- */
+  const LS_KEY = "sb-lms-progress-v1";
+  let progress = {};
+  try { progress = JSON.parse(localStorage.getItem(LS_KEY) || "{}") || {}; } catch (e) { progress = {}; }
+  let dbDoc = null, saveTimer = null, saving = Promise.resolve();
+  const setSaveState = t => { $("#saveState").textContent = t; };
+  setSaveState("Tiến độ và ghi chú đang lưu trên trình duyệt này");
+
+  function persistLocal() { try { localStorage.setItem(LS_KEY, JSON.stringify(progress)); } catch (e) {} }
+  function scheduleRemote() {
+    if (!dbDoc) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      saving = saving.then(() => dbDoc.set({ items: progress, updated: Date.now() }))
+        .then(() => setSaveState(notesCol ? "Tiến độ và ghi chú lưu theo tài khoản, mở máy nào cũng thấy" : "Tiến độ lưu theo tài khoản, mở máy nào cũng thấy"))
+        .catch(() => setSaveState("Không lưu được lên tài khoản; vẫn giữ trên trình duyệt này"));
+    }, 800);
+  }
+  function setStatus(id, patch) {
+    progress[id] = Object.assign({}, progress[id], patch, { t: Date.now() });
+    persistLocal(); scheduleRemote(); render(false);
+  }
+  (async () => {
+    try {
+      if (!window.claude || !window.claude.use) return;
+      const [db, user] = await Promise.all([window.claude.use("db"), window.claude.use("user")]);
+      if (!db || !user) return;
+      const uid = await user.id();
+      if (!uid) return;
+      dbDoc = db.doc("data/users/" + uid + "/progress");
+      const snap = await dbDoc.get();
+      if (snap.exists) {
+        const remote = (snap.data() || {}).items || {};
+        let changedLocal = false;
+        Object.keys(remote).forEach(k => {
+          if (!progress[k] || (remote[k].t || 0) > (progress[k].t || 0)) { progress[k] = remote[k]; changedLocal = true; }
+        });
+        if (changedLocal) persistLocal();
+        if (Object.keys(progress).some(k => !remote[k] || (progress[k].t || 0) > (remote[k].t || 0))) scheduleRemote();
+      } else if (Object.keys(progress).length) {
+        scheduleRemote();
+      }
+      try { await initNotesRemote(db, uid); } catch (e) { notesCol = null; }
+      setSaveState(notesCol ? "Tiến độ và ghi chú lưu theo tài khoản, mở máy nào cũng thấy" : "Tiến độ lưu theo tài khoản; ghi chú chỉ lưu trên trình duyệt này");
+      render(false); renderPanel();
+    } catch (e) {
+      setSaveState("Tiến độ đang lưu trên trình duyệt này");
+    }
+  })();
+
+  /* ---------- Ghi chú: lưu trình duyệt + tài khoản ---------- */
+  const NS_KEY = "sb-lms-notes-v1";
+  let notes = {};
+  try { notes = JSON.parse(localStorage.getItem(NS_KEY) || "{}") || {}; } catch (e) { notes = {}; }
+  let notesCol = null;
+  const noteWrites = {};
+  function persistNotes() { try { localStorage.setItem(NS_KEY, JSON.stringify(notes)); } catch (e) {} }
+  function pushNote(id) {
+    if (!notesCol) return;
+    noteWrites[id] = (noteWrites[id] || Promise.resolve())
+      .then(() => notesCol.doc(id).set(Object.assign({}, notes[id])))
+      .catch(() => setSaveState("Không lưu được ghi chú lên tài khoản; vẫn giữ trên trình duyệt này"));
+  }
+  function saveNote(n) { n.updated = Date.now(); notes[n.id] = n; persistNotes(); pushNote(n.id); }
+  function removeNote(id) { notes[id] = { id, deleted: true, updated: Date.now() }; persistNotes(); pushNote(id); }
+  function liveNotes() { return Object.values(notes).filter(n => n && !n.deleted).sort((a, b) => (b.updated || 0) - (a.updated || 0)); }
+  async function initNotesRemote(db, uid) {
+    notesCol = db.doc("data/users/" + uid + "/notebook").collection("notes");
+    const qs = await notesCol.get();
+    const seen = {};
+    qs.docs.forEach(d => {
+      const r = d.data(); if (!r) return; seen[d.id] = r;
+      if (!notes[d.id] || (r.updated || 0) > (notes[d.id].updated || 0)) notes[d.id] = Object.assign({}, r);
+    });
+    persistNotes();
+    Object.keys(notes).forEach(id => { if (!seen[id] || (notes[id].updated || 0) > (seen[id].updated || 0)) pushNote(id); });
+  }
+
+  const statusOf = id => (progress[id] && progress[id].s) || "todo";
+
+  /* ---------- Mục lục ---------- */
+  function renderToc(activeId) {
+    const want = tabOfRoute(route()) === "8020" ? "8020" : "home";
+    const html = C.tracks.filter(t => (t.tab || "home") === want).map(t => {
+      const mods = t.modules.map(m => {
+        const mod = built(m.id);
+        if (!mod) {
+          return `<div class="toc-mod"><span><span class="code">${esc(m.code)}</span>${esc(m.title)}<em class="soon">sắp có</em></span></div>`;
+        }
+        const les = mod.lessons.filter(l => filter === "all" || statusOf(l.id) === filter).map((l, i) =>
+          `<a class="toc-les${l.id === activeId ? " active" : ""}" href="#${l.id}"><span class="dot ${statusOf(l.id)}" aria-label="${statusLabel(statusOf(l.id))}"></span>${mod.code}.${mod.lessons.indexOf(l) + 1} ${esc(l.title)}</a>`).join("");
+        return `<div class="toc-mod"><a href="#${m.id}"><span class="code">${esc(m.code)}</span>${esc(m.title)}</a>${les || (filter !== "all" ? `<span class="toc-les note">Không có bài nào ở trạng thái này</span>` : "")}</div>`;
+      }).join("");
+      return `<div class="toc-track"><div class="tt">${esc(t.id)} · ${esc(t.title)}</div>${mods}</div>`;
+    }).join("");
+    $("#toc").innerHTML = html;
+  }
+  const statusLabel = s => ({ todo: "Chưa học", done: "Đã học", review: "Cần ôn" }[s]);
+
+  /* ---------- Trang chủ ---------- */
+  function viewHome() {
+    const all = lessonsOf().filter(x => !x.meta.track.tab);
+    const done = all.filter(x => statusOf(x.l.id) === "done").length;
+    const review = all.filter(x => statusOf(x.l.id) === "review");
+    const totalPlanned = allMods.filter(m => !m.track.tab).reduce((n, m) => n + m.lessons.length, 0);
+    const RM = window.LMS.roadmap || { core: [] };
+    const coreLs = RM.core.map(findLesson).filter(Boolean);
+    const coreDone = coreLs.filter(x => statusOf(x.l.id) === "done").length;
+    const next = coreLs.find(x => statusOf(x.l.id) !== "done") || all.find(x => statusOf(x.l.id) === "todo");
+    const pct = all.length ? Math.round(done / all.length * 100) : 0;
+    const tracks = C.tracks.filter(t => !t.tab).map(t => `
+      <section class="block"><h2><span class="n">${esc(t.id)}</span>${esc(t.title)}</h2>
+        <p class="note">${esc(t.blurb)}</p>
+        <div class="cards">${t.modules.map(m => {
+          const mod = built(m.id);
+          if (!mod) return `<div class="card off"><span class="code">${esc(m.code)}</span><span class="t">${esc(m.title)}</span><span class="s">Sắp có${m.lessons.length ? " · " + m.lessons.length + " bài dự kiến" : ""}</span></div>`;
+          const d = mod.lessons.filter(l => statusOf(l.id) === "done").length;
+          return `<a class="card" href="#${m.id}"><span class="code">${esc(m.code)}</span><span class="t">${esc(m.title)}</span><span class="s">${d}/${mod.lessons.length} bài đã học</span><div class="bar"><i style="width:${Math.round(d / mod.lessons.length * 100)}%"></i></div></a>`;
+        }).join("")}</div>
+      </section>`).join("");
+    return `
+      <header style="display:flex;flex-direction:column;gap:10px">
+        <h1>sblib</h1>
+        <p class="lead">Thư viện kiến thức để nhận dự án dev và automation: quy trình làm dự án, kiến trúc hệ thống, dữ liệu, bảo mật, AI. Mỗi bài tối đa 30 phút, học độc lập được, có nguồn chính thống để đối chiếu.</p>
+      </header>
+      <div class="stats">
+        <div class="stat"><b>${done}/${all.length}</b><span>bài đã học (trong các module đã có)</span></div>
+        <div class="stat"><b>${review.length}</b><span>bài đánh dấu cần ôn</span></div>
+        <div class="stat"><b>${all.length}/${totalPlanned}</b><span>bài đã viết trên tổng giáo trình</span></div>
+      </div>
+      ${all.length ? `<div class="bar" aria-label="Tiến độ ${pct}%"><i style="width:${pct}%"></i></div>` : ""}
+      ${coreLs.length ? `<a class="rm-hero" href="#lo-trinh" style="text-decoration:none;color:inherit"><div class="rm-top"><h2 style="margin:0">Lộ trình</h2><span class="note">${coreDone}/${coreLs.length} bài lõi đã học · xem lộ trình và bài theo task →</span></div><div class="bar"><i style="width:${Math.round(coreDone / coreLs.length * 100)}%"></i></div></a>` : ""}
+      ${next ? `<section class="block"><h2>Học tiếp</h2><a class="row" href="#${next.l.id}"><span class="code">${next.mod.code}.${next.i + 1}</span><span>${esc(next.l.title)}</span><span class="min">${next.l.minutes} phút</span></a></section>` : (all.length && pending === 0 ? `<div class="empty">Bạn đã học hết các bài hiện có. Module tiếp theo sẽ được thêm dần.</div>` : "")}
+      ${review.length ? `<section class="block"><h2>Cần ôn</h2><div class="list">${review.map(x => `<a class="row" href="#${x.l.id}"><span class="code">${x.mod.code}.${x.i + 1}</span><span>${esc(x.l.title)}</span><span class="min">${x.l.minutes} phút</span></a>`).join("")}</div></section>` : ""}
+      ${tracks}
+      <section class="block"><h2>Cách dùng</h2>
+        <div class="prose">
+          <ul>
+            <li>Không học theo thứ tự A → B → C. Học các bài lõi trước, sau đó mở bài theo task đang làm: xem <a href=\"#lo-trinh\">Lộ trình</a>.</li>
+            <li>Mỗi bài có 6 phần: vấn đề thực tế, khái niệm, nội dung và ví dụ, lỗi hay gặp, tự kiểm tra, nguồn.</li>
+            <li>Số nhỏ như <button class="ref" type="button" tabindex="-1">1</button> là trích nguồn; bấm vào để xem nguồn ở cuối bài. Khối nền xám có nhãn <em>Kinh nghiệm làm nghề</em> là lời khuyên thực hành, không trích từ nguồn nào.</li>
+            <li>Học xong bấm <strong>Đã học</strong>; thấy chưa chắc thì bấm <strong>Cần ôn</strong>. Cấp kỹ năng và bằng chứng dự án vẫn ghi ở Sổ tiến độ.</li>
+          </ul>
+          <p class="note">Nguồn được kiểm tra vào ngày ghi trong từng module. Tài liệu chính thức có thể thay đổi sau ngày đó; khi thấy chỗ nào lạ, hãy mở nguồn để đối chiếu.</p>
+        </div>
+      </section>`;
+  }
+
+  /* ---------- Trang module ---------- */
+  function viewModule(id) {
+    const mod = built(id);
+    if (!mod) return viewMissing();
+    const srcKeys = Object.keys(mod.sources);
+    return `
+      <div class="crumb">${rootCrumb(mod.id)}<span>›</span><span>${esc(mod.code)}</span></div>
+      <header style="display:flex;flex-direction:column;gap:10px">
+        <h1>${esc(mod.code)} · ${esc(mod.title)}</h1>
+        <p class="lead">${esc(mod.intro)}</p>
+        <div class="meta"><span class="pill">${mod.lessons.length} bài</span><span class="pill">${mod.lessons.reduce((n, l) => n + l.minutes, 0)} phút</span><span class="pill">Nguồn kiểm tra ${esc(mod.checked)}</span></div>
+      </header>
+      <section class="block"><h2>Bài học</h2><div class="list">
+        ${mod.lessons.map((l, i) => `<a class="row" href="#${l.id}"><span class="dot ${statusOf(l.id)}"></span><span class="code">${mod.code}.${i + 1}</span><span>${esc(l.title)}</span><span class="min">${l.minutes} phút · ${l.level}</span></a>`).join("")}
+      </div></section>
+      <section class="block"><h2>Template trong module</h2><div class="list">
+        ${mod.lessons.flatMap((l, i) => (l.templates || []).map(t => `<a class="row" href="#${l.id}"><span class="code">${mod.code}.${i + 1}</span><span>${esc(t.title)}</span></a>`)).join("") || `<div class="empty">Module này không có template.</div>`}
+      </div></section>
+      <section class="block sources"><h2>Tất cả nguồn của module</h2><ol>
+        ${srcKeys.map(k => srcItem(mod.sources[k])).join("")}
+      </ol></section>`;
+  }
+  const srcItem = s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="src-pub">· ${esc(s.publisher)}</span></li>`;
+
+  /* ---------- Trang bài học ---------- */
+  function linkRefs(html, keys) {
+    return html.replace(/\[\[([a-z0-9-]+)\]\]/g, (m, k) => {
+      const n = keys.indexOf(k) + 1;
+      return n ? `<button type="button" class="ref" data-src="${n}" aria-label="Nguồn ${n}">${n}</button>` : "";
+    });
+  }
+  function viewLesson(id) {
+    const x = findLesson(id);
+    if (!x) return pending ? `<div class="empty">Đang tải bài…</div>` : viewMissing();
+    const { mod, l, i } = x;
+    const keys = l.sources;
+    const st = statusOf(l.id);
+    const prev = mod.lessons[i - 1], next = mod.lessons[i + 1];
+    const prereq = (l.prereq || []).map(p => { const y = findLesson(p); return y ? `<a href="#${p}">${y.mod.code}.${y.i + 1} ${esc(y.l.title)}</a>` : ""; }).filter(Boolean);
+    const best = progress[l.id] && progress[l.id].q;
+    let n = 0;
+    const sec = (title, inner) => `<section class="block"><h2><span class="n">${++n}</span>${title}</h2>${inner}</section>`;
+    return `
+      <div class="crumb">${rootCrumb(mod.id)}<span>›</span><a href="#${mod.id}">${esc(mod.code)} ${esc(mod.title)}</a></div>
+      <header style="display:flex;flex-direction:column;gap:10px">
+        <h1>${mod.code}.${i + 1} ${esc(l.title)}</h1>
+        <div class="meta"><span class="pill">${l.minutes} phút</span><span class="pill lv-${l.level}">${l.level}</span>${st !== "todo" ? `<span class="pill st-${st}">${statusLabel(st)}</span>` : ""}${best != null ? `<span class="pill">Tự kiểm tra tốt nhất: ${best}/${l.quiz.length}</span>` : ""}</div>
+        ${prereq.length ? `<p class="note">Nên đọc trước: ${prereq.join(", ")}</p>` : ""}
+      </header>
+      ${sec("Vấn đề thực tế", `<div class="problem prose">${esc(l.problem)}</div>`)}
+      ${sec("Khái niệm và thuật ngữ", `<div class="concepts">${l.concepts.map(c => `<div class="concept"><b>${esc(c.term)}</b><i>${esc(c.vi)}</i><span>${esc(c.def)}</span></div>`).join("")}</div>`)}
+      ${sec("Nội dung", `<div class="prose">${linkRefs(l.body, keys)}</div>`)}
+      ${sec("Ví dụ", `<div class="prose">${linkRefs(l.example, keys)}</div>`)}
+      ${(l.templates || []).length ? sec("Template dùng ngay", l.templates.map((t, k) => `<div class="tpl"><div class="tpl-head"><span>${esc(t.title)}</span><button class="btn" data-copy="${k}">Sao chép</button></div><pre id="tpl-${k}">${esc(t.text)}</pre></div>`).join("")) : ""}
+      ${sec("Lỗi hay gặp", `<ul class="mistakes">${l.mistakes.map(m => `<li>${esc(m)}</li>`).join("")}</ul>`)}
+      ${(l.keypoints || []).length ? sec("Ý chính cần nhớ", `<ol class="keypoints">${l.keypoints.map(k => `<li><span>${esc(k)}</span></li>`).join("")}</ol><p class="note">Các ý này được gom vào <a href="#cheatsheet">Cheatsheet</a> để tra lại khi làm dự án.</p>`) : ""}
+      ${sec("Tự kiểm tra", `<div class="quiz" id="quiz">${l.quiz.map((q, qi) => `<div class="q" data-q="${qi}"><div class="q-title">${qi + 1}. ${esc(q.q)}</div><div class="opts">${q.options.map((o, oi) => `<button class="opt" data-o="${oi}">${esc(o)}</button>`).join("")}</div><div class="explain" hidden></div></div>`).join("")}<div class="score" id="score" aria-live="polite"></div></div>`)}
+      ${sec("Nguồn", `<div class="sources"><ol>${keys.map((k, j) => srcItem(mod.sources[k]).replace("<li>", `<li id="src-${j + 1}">`)).join("")}</ol><p class="note">Kiểm tra ngày ${esc(mod.checked)}.</p></div>`)}
+      <div class="actions">
+        <button class="btn ${st === "done" ? "on-done" : ""}" data-mark="done" aria-pressed="${st === "done"}">${st === "done" ? "Đã học ✓" : "Đánh dấu đã học"}</button>
+        <button class="btn ${st === "review" ? "on-review" : ""}" data-mark="review" aria-pressed="${st === "review"}">${st === "review" ? "Cần ôn ✓" : "Cần ôn lại"}</button>
+        <span class="spacer"></span>
+        ${prev ? `<a class="btn" href="#${prev.id}">← Bài trước</a>` : ""}
+        ${next ? `<a class="btn primary" href="#${next.id}">Bài sau →</a>` : `<a class="btn" href="#${mod.id}">Về module</a>`}
+      </div>`;
+  }
+
+  /* ---------- Tab 80/20 ---------- */
+  function view8020() {
+    const tracks = C.tracks.filter(t => t.tab === "8020");
+    const subjects = tracks.map(t => `<h2 style="font-family:var(--font-body);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:8px">${esc(t.id)} · ${esc(t.title)}</h2>` + t.modules.map(m => {
+      const mod = built(m.id);
+      if (!mod) return `<section class="block"><h2><span class="n">${esc(m.code)}</span>${esc(m.title)}</h2><div class="empty">${pending ? "Đang tải môn…" : "Sắp có"}</div></section>`;
+      const d = mod.lessons.filter(l => statusOf(l.id) === "done").length;
+      const nextL = mod.lessons.find(l => statusOf(l.id) !== "done");
+      const mins = mod.lessons.reduce((n, l) => n + l.minutes, 0);
+      return `<section class="block"><h2><span class="n">${esc(mod.code)}</span><a href="#${mod.id}" style="color:inherit">${esc(mod.title)}</a></h2>
+        <p class="note">${esc(mod.intro)}</p>
+        <div class="meta"><span class="pill">${mod.lessons.length} bài</span><span class="pill">${String(Math.round(mins / 60 * 10) / 10).replace(".", ",")} giờ</span><span class="pill">${d}/${mod.lessons.length} đã học</span><span class="pill">Nguồn kiểm tra ${esc(mod.checked)}</span></div>
+        <div class="bar" style="margin:10px 0"><i style="width:${Math.round(d / mod.lessons.length * 100)}%"></i></div>
+        ${nextL ? `<p><a class="btn primary" style="text-decoration:none" href="#${nextL.id}">${d ? "Học tiếp" : "Bắt đầu"}: ${esc(mod.code)}.${mod.lessons.indexOf(nextL) + 1} ${esc(nextL.title)} →</a></p>` : `<p class="note">Đã học hết môn này. Lọc \"Cần ôn\" ở thanh bên để ôn lại.</p>`}
+        <div class="list">${mod.lessons.map((l, i) => `<a class="row" href="#${l.id}"><span class="dot ${statusOf(l.id)}"></span><span class="code">${esc(mod.code)}.${i + 1}</span><span>${esc(l.title)}</span><span class="min">${l.minutes} phút</span></a>`).join("")}</div>
+      </section>`;
+    }).join("")).join("");
+    return `<div class="crumb"><a href="#">Trang chủ</a><span>›</span><span>80/20</span></div>
+      <header style="display:flex;flex-direction:column;gap:10px"><h1>80/20</h1>
+      <p class="lead">Mỗi môn ở đây được dựng theo nguyên tắc 80/20: chọn khoảng 20% nguyên lý giải thích được phần lớn vấn đề thực tế, rồi học sâu từng nguyên lý, không lướt qua mọi chủ đề. Khác tab Bài học (học theo task), ở đây học theo thứ tự như một môn học.</p></header>
+      <section class="block"><h2>Cách học một môn 80/20</h2><div class="prose"><ol>
+        <li><strong>Theo thứ tự.</strong> Bài sau dùng khái niệm của bài trước. Mỗi bài khoảng 30 phút, một bài mỗi buổi.</li>
+        <li><strong>Đọc \"Vấn đề thực tế\" rồi tự đoán</strong> nguyên nhân trước khi đọc Nội dung.</li>
+        <li><strong>Làm bài tập ở phần Ví dụ</strong> bằng cách viết câu trả lời ra trước, rồi mới xem đáp án.</li>
+        <li><strong>Áp vào hệ thống của mình</strong> trong 24 giờ: một việc nhỏ, trên môi trường thử.</li>
+        <li><strong>Kiểm tra cuối môn:</strong> lấy một tin tức thật, phân tích nó qua từng nguyên lý của môn. Làm được là đã nắm phần 80.</li>
+      </ol></div></section>
+      ${subjects || `<div class="empty">Chưa có môn nào.</div>`}`;
+  }
+
+  /* ---------- Cheatsheet ---------- */
+  let csFilter = "";
+  function viewCheatsheet() {
+    const f = fold(csFilter.trim());
+    const match = t => !f || fold(t).includes(f);
+    const mods = allMods.filter(m => built(m.id)).map(m => {
+      const mod = built(m.id);
+      const cards = mod.lessons.map((l, i) => {
+        const kps = (l.keypoints || []).filter(k => match(k) || match(l.title));
+        const terms = l.concepts.filter(c => match(c.term + " " + c.vi + " " + c.def) || match(l.title));
+        if (!kps.length && !terms.length) return "";
+        return `<div class="cs-les"><h3><span class="code">${mod.code}.${i + 1}</span><a href="#${l.id}">${esc(l.title)}</a></h3>
+          ${kps.length ? `<ul>${kps.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
+          ${terms.length ? `<div class="cs-terms">${terms.map(c => `<span class="term" title="${esc(c.vi + ": " + c.def)}"><b>${esc(c.term)}</b> · ${esc(c.vi)}</span>`).join("")}</div>` : ""}</div>`;
+      }).join("");
+      return cards ? `<section class="block cs-mod"><h2><span class="n">${esc(mod.code)}</span>${esc(mod.title)}</h2>${cards}</section>` : "";
+    }).join("");
+    const pinned = liveNotes().filter(n => n.pinned && match(n.title + " " + n.body));
+    return `<div class="crumb"><a href="#">Trang chủ</a><span>›</span><span>Cheatsheet</span></div>
+      <header style="display:flex;flex-direction:column;gap:10px"><h1>Cheatsheet</h1>${csSeg("cheatsheet")}
+      <p class="lead">Ý chính và thuật ngữ của mọi bài đã có, gom một chỗ để tra nhanh khi làm dự án. Rê chuột vào thuật ngữ để xem định nghĩa; bấm tên bài để mở bài đầy đủ.</p></header>
+      <div class="toolbar"><input id="csq" class="search" type="search" placeholder="Lọc cheatsheet: MoSCoW, toil, Given…" value="${esc(csFilter)}" aria-label="Lọc cheatsheet"><button class="btn" data-cs-copy>Sao chép toàn bộ</button></div>
+      ${pinned.length ? `<section class="block cs-mod"><h2><span class="n">★</span>Ghi chú bạn đã ghim</h2>${pinned.map(n => `<div class="cs-les"><h3>${esc(n.title)}</h3><div style="white-space:pre-wrap;font-size:.9rem">${esc(n.body)}</div>${n.ctx ? `<span class="nb-meta"><a href="#${esc(n.ctx)}">${esc(n.ctxLabel || n.ctx)}</a></span>` : ""}</div>`).join("")}</section>` : ""}
+      ${mods || `<div class="empty">Không có mục nào khớp “${esc(csFilter)}”.</div>`}`;
+  }
+  function viewRoadmap() {
+    const RM = window.LMS.roadmap || { core: [], tasks: [] };
+    const sheets = window.LMS.toolsheets || [];
+    const tag = id => { const x = findLesson(id); if (!x) return ""; const s = statusOf(id);
+      return `<a class="chip" href="#${id}" title="${esc(x.l.title)}">${x.mod.code}.${x.i + 1}${s === "done" ? '<span class="st done">✓</span>' : s === "review" ? '<span class="st review">ôn</span>' : ""}</a>`; };
+    const coreLs = RM.core.map(findLesson).filter(Boolean);
+    const coreDone = coreLs.filter(x => statusOf(x.l.id) === "done").length;
+    const coreList = coreLs.map((x, k) => { const s = statusOf(x.l.id);
+      return `<a class="row ${s === "done" ? "done" : ""}" href="#${x.l.id}"><span class="code">${k + 1}. ${x.mod.code}.${x.i + 1}</span><span>${esc(x.l.title)}</span><span class="min">${s === "done" ? "Đã học" : s === "review" ? "Cần ôn" : x.l.minutes + " phút"}</span></a>`; }).join("");
+    const groups = [...new Set(RM.tasks.map(t => t.group))];
+    const taskTables = groups.map(g => `<h3>${esc(g)}</h3><div class="table-wrap"><table><thead><tr><th>Khi làm</th><th>Mở bài</th><th>Bảng tra</th></tr></thead><tbody>${
+      RM.tasks.filter(t => t.group === g).map(t => `<tr><td>${esc(t.task)}</td><td><div class="rm-tags">${t.lessons.map(tag).join("")}</div></td><td><div class="rm-tags">${t.tools.map(id => { const sh = sheets.find(z => z.id === id); return sh ? `<a class="chip" href="#bang-tra/${id}">${esc(sh.title)}</a>` : ""; }).join("")}</div></td></tr>`).join("")
+    }</tbody></table></div>`).join("");
+    return `<div class="crumb"><a href="#">Trang chủ</a><span>›</span><span>Lộ trình</span></div>
+      <header style="display:flex;flex-direction:column;gap:10px"><h1>Lộ trình</h1>
+      <p class="lead">Ba lớp: các bài lõi học trước theo thứ tự; còn lại học theo task đang làm; Cheatsheet và Bảng tra dùng để tra, không cần học.</p></header>
+
+      <section class="block"><h2><span class="n">1</span>Bài lõi · ${coreDone}/${coreLs.length}</h2>
+        <p class="note">${esc(RM.coreWhy || "")}</p>
+        <div class="bar"><i style="width:${coreLs.length ? Math.round(coreDone / coreLs.length * 100) : 0}%"></i></div>
+        <div class="list rm-core">${coreList}</div></section>
+
+      <section class="block ts"><h2><span class="n">2</span>Học theo task</h2>
+        <p class="note">Quy tắc: bài nào không gắn với task trong 2 tuần tới thì chưa học. Dấu ✓ là đã học, \"ôn\" là cần ôn.</p>
+        ${taskTables}</section>
+
+      <section class="block"><h2><span class="n">3</span>Một buổi 30 phút</h2><div class="prose"><ol class="rm-steps">
+        <li><strong>5 phút:</strong> đọc \"Vấn đề thực tế\", tự đoán cách giải trước.</li>
+        <li><strong>15 phút:</strong> đọc Nội dung; chỗ chưa hiểu đánh dấu, không dừng lâu.</li>
+        <li><strong>5 phút:</strong> làm bài tập trong phần Ví dụ, viết câu trả lời ra trước rồi mới xem đáp án.</li>
+        <li><strong>5 phút:</strong> làm Tự kiểm tra; bấm nút ghi chú, viết 2–3 câu bằng lời mình: bài này giúp gì cho task đang làm.</li>
+        <li><strong>Trong 24 giờ:</strong> áp một điều vào code hoặc dữ liệu thử (emulator, staging), không phải dữ liệu thật.</li>
+      </ol></div></section>
+
+      <section class="block"><h2><span class="n">4</span>Ôn và đánh dấu</h2><div class="prose"><ul>
+        <li><strong>Đã học</strong>: chỉ bấm khi đã áp vào một task thật, hoặc giải thích lại được không cần nhìn bài.</li>
+        <li><strong>Cần ôn</strong>: khi sai quiz hoặc không viết lại được ý chính.</li>
+        <li><strong>Cuối tuần 20 phút</strong>: lọc \"Cần ôn\" ở thanh bên, làm lại bài tập và quiz; đúng thì chuyển sang Đã học.</li>
+        <li><strong>Ghim</strong> ghi chú quan trọng vào Cheatsheet; dần dần nó thành cheatsheet riêng của bạn.</li>
+        <li><strong>Thời gian</strong>: 30–45 phút sblib mỗi ngày, phần còn lại build. Khi đang build chỉ mở Bảng tra. Tuần nào học nhiều hơn build là đang dàn trải.</li>
+      </ul></div></section>`;
+  }
+  function csSeg(cur) {
+    return `<nav class="seg" aria-label="Loại cheatsheet"><a href="#cheatsheet" ${cur === "cheatsheet" ? 'aria-current="page"' : ""}>Ý chính các bài</a><a href="#bang-tra" ${cur === "bang-tra" ? 'aria-current="page"' : ""}>Bảng tra công cụ</a></nav>`;
+  }
+  let tsFilter = "";
+  function toolsheetText(sh) {
+    const out = [sh.title.toUpperCase()];
+    sh.groups.forEach(g => { out.push("", "## " + g.title); g.rows.forEach(r => out.push(r[0] + "  —  " + r[1] + (r[2] ? "  (" + r[2] + ")" : ""))); });
+    out.push("", "Nguồn: " + sh.sources.map(x => x[0] + " " + x[1]).join("; "));
+    return out.join("\n");
+  }
+  function viewToolsheets(focus) {
+    const sheets = (window.LMS.toolsheets || []);
+    const f = fold(tsFilter.trim());
+    const match = t => !f || fold(t).includes(f);
+    const body = sheets.map(sh => {
+      const groups = sh.groups.map(g => {
+        const rows = g.rows.filter(r => match(r.join(" ") + " " + g.title + " " + sh.title));
+        if (!rows.length) return "";
+        return `<h3>${esc(g.title)}</h3><div class="table-wrap"><table><thead><tr><th>Cú pháp</th><th>Ý nghĩa</th><th>Lưu ý</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2] || "")}</td></tr>`).join("")}</tbody></table></div>`;
+      }).join("");
+      if (!groups) return "";
+      const les = (sh.lessons || []).map(id => { const x = findLesson(id); return x ? `<a href="#${id}">${esc(x.mod.code)}.${x.i + 1}</a>` : ""; }).filter(Boolean).join(" ");
+      return `<section class="block ts" id="ts-${sh.id}"><div class="ts-head"><h2>${esc(sh.title)}</h2><button class="btn" data-ts-copy="${sh.id}">Sao chép bảng</button></div>
+        <div class="ts-meta">${les ? `<span>Bài liên quan: ${les}</span>` : ""}<span>Nguồn: ${sh.sources.map(x => `<a href="${esc(x[1])}" target="_blank" rel="noopener">${esc(x[0])}</a>`).join(" · ")}</span></div>${groups}</section>`;
+    }).join("");
+    setTimeout(() => { if (focus) { const el = document.getElementById("ts-" + focus); if (el) el.scrollIntoView(); } }, 0);
+    return `<div class="crumb"><a href="#">Trang chủ</a><span>›</span><a href="#cheatsheet">Cheatsheet</a><span>›</span><span>Bảng tra công cụ</span></div>
+      <header style="display:flex;flex-direction:column;gap:10px"><h1>Cheatsheet</h1>${csSeg("bang-tra")}
+      <p class="lead">Cú pháp hay dùng của từng công cụ, kèm lưu ý dễ sai. Mỗi bảng ghi nguồn chính thức và bài học liên quan. Kiểm tra ngày 18/11/2026; phiên bản công cụ có thể đổi.</p></header>
+      <div class="toolbar"><input id="tsq" class="search" type="search" placeholder="Lọc: XLOOKUP, revert, innerHTML…" value="${esc(tsFilter)}" aria-label="Lọc bảng tra"></div>
+      <div class="ts-jump">${sheets.map(sh => `<a class="chip" href="#bang-tra/${sh.id}">${esc(sh.title)}</a>`).join("")}</div>
+      ${body || `<div class="empty">Không có dòng nào khớp “${esc(tsFilter)}”.</div>`}`;
+  }
+  function cheatsheetText() {
+    const out = ["SBLIB CHEATSHEET", ""];
+    allMods.filter(m => built(m.id)).forEach(m => {
+      const mod = built(m.id);
+      out.push(`== ${mod.code} ${mod.title} ==`);
+      mod.lessons.forEach((l, i) => {
+        out.push("", `${mod.code}.${i + 1} ${l.title}`);
+        (l.keypoints || []).forEach(k => out.push("- " + k));
+        out.push("Thuật ngữ: " + l.concepts.map(c => `${c.term} (${c.vi})`).join("; "));
+      });
+      out.push("");
+    });
+    const pinned = liveNotes().filter(n => n.pinned);
+    if (pinned.length) { out.push("== Ghi chú đã ghim =="); pinned.forEach(n => out.push("", n.title, n.body)); }
+    return out.join("\n");
+  }
+
+  /* ---------- Sổ tay ---------- */
+  let nbFilter = "";
+  let nbConfirm = null;
+  function viewNotebook() {
+    const f = fold(nbFilter.trim());
+    const all = liveNotes();
+    const list = all.filter(n => !f || fold(n.title + " " + n.body + " " + (n.ctxLabel || "")).includes(f));
+    return `<div class="crumb"><a href="#">Trang chủ</a><span>›</span><span>Sổ tay</span></div>
+      <header style="display:flex;flex-direction:column;gap:10px"><h1>Sổ tay</h1>
+      <p class="lead">Mọi ghi chú bạn viết bằng nút ghi chú ở góc dưới bên phải. Ghi chú ghi trong một bài sẽ gắn link về bài đó.</p></header>
+      <div class="toolbar"><input id="nbq" class="search" type="search" placeholder="Tìm trong ghi chú" value="${esc(nbFilter)}" aria-label="Tìm trong ghi chú"><button class="btn primary" data-nb-new>Ghi chú mới</button></div>
+      <p class="note">${all.length} ghi chú${f ? ` · ${list.length} khớp` : ""}</p>
+      <div class="nb-list">${list.map(n => `<article class="nb-item">
+        <h3>${esc(n.title)}</h3>
+        <div class="nb-meta"><span>${fmtTime(n.updated)}</span>${n.ctx ? `<span>·</span><a href="#${esc(n.ctx)}">${esc(n.ctxLabel || n.ctx)}</a>` : ""}${n.pinned ? `<span class="tag">Ghim vào cheatsheet</span>` : ""}</div>
+        ${n.body ? `<div class="body">${esc(n.body)}</div>` : ""}
+        <div class="toolbar">${nbConfirm === n.id
+          ? `<span class="note">Xóa ghi chú này?</span><button class="btn" data-nb-del-yes="${esc(n.id)}">Xóa</button><button class="btn" data-nb-del-no>Thôi</button>`
+          : `<button class="btn" data-nb-edit="${esc(n.id)}">Sửa</button><button class="btn" data-nb-pin="${esc(n.id)}">${n.pinned ? "Bỏ ghim" : "Ghim vào cheatsheet"}</button><button class="btn" data-nb-del="${esc(n.id)}">Xóa</button>`}</div>
+      </article>`).join("") || `<div class="empty">${all.length ? "Không có ghi chú nào khớp." : "Chưa có ghi chú. Bấm nút ghi chú ở góc dưới bên phải để viết ghi chú đầu tiên."}</div>`}</div>`;
+  }
+  const fmtTime = t => { try { return new Date(t).toLocaleString("vi-VN", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } };
+
+  /* ---------- Tìm kiếm ---------- */
+  const plain = h => String(h).replace(/<[^>]+>/g, " ").replace(/\[\[[^\]]+\]\]/g, "").replace(/\s+/g, " ");
+  const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
+  function viewSearch(qs) {
+    const fq = fold(qs.trim());
+    const hits = lessonsOf().map(x => {
+      const text = plain([x.l.title, x.l.problem, x.l.body, x.l.example, x.l.concepts.map(c => c.term + " " + c.vi + " " + c.def).join(" "), (x.l.templates || []).map(t => t.title + " " + t.text).join(" ")].join(" "));
+      const ft = fold(text);
+      const at = ft.indexOf(fq);
+      if (at < 0) return null;
+      const titleHit = fold(x.l.title).includes(fq);
+      const start = Math.max(0, at - 60);
+      const snippet = text.slice(start, at + fq.length + 90);
+      const rel = at - start;
+      return { x, titleHit, html: (start ? "…" : "") + esc(snippet.slice(0, rel)) + "<mark>" + esc(snippet.slice(rel, rel + fq.length)) + "</mark>" + esc(snippet.slice(rel + fq.length)) + "…" };
+    }).filter(Boolean).sort((a, b) => b.titleHit - a.titleHit);
+    const noteHits = liveNotes().filter(n => fold(n.title + " " + n.body).includes(fq));
+    const noteHtml = noteHits.length ? `<section class="block"><h2>Trong sổ tay</h2><div class="list">${noteHits.map(n => `<a class="row" href="#so-tay"><span class="code">note</span><span>${esc(n.title)}</span><span class="min">${fmtTime(n.updated)}</span></a>`).join("")}</div></section>` : "";
+    return noteHtml + `<h1>Tìm: “${esc(qs)}”</h1>
+      <p class="note">${hits.length} bài có nội dung khớp. Chỉ tìm trong các module đã có.</p>
+      <div class="list">${hits.map(h => `<a class="row hit" href="#${h.x.l.id}" style="flex-direction:column;gap:2px"><span><span class="code">${h.x.mod.code}.${h.x.i + 1}</span> <strong>${esc(h.x.l.title)}</strong></span><span class="note">${h.html}</span></a>`).join("") || `<div class="empty">Không thấy. Thử từ khóa khác, hoặc chủ đề này thuộc module chưa viết.</div>`}</div>`;
+  }
+  function viewMissing() {
+    return `<h1>Không tìm thấy trang</h1><p class="lead">Bài hoặc module này chưa có. <a href="#">Về trang chủ</a>.</p>`;
+  }
+
+  /* ---------- Router ---------- */
+  function route() { return (location.hash || "").replace(/^#/, ""); }
+  function render(scrollTop = true) {
+    const r = route();
+    let html, active = null;
+    if (query.trim()) html = viewSearch(query);
+    else if (!r) html = viewHome();
+    else if (r === "cheatsheet" || r === "thuat-ngu") html = viewCheatsheet();
+    else if (r === "bang-tra" || r.startsWith("bang-tra/")) html = viewToolsheets(r.split("/")[1]);
+    else if (r === "so-tay") html = viewNotebook();
+    else if (r === "lo-trinh") html = viewRoadmap();
+    else if (r === "8020") html = view8020();
+    else if (/^[abcp]\d+$/.test(r)) html = viewModule(r);
+    else { html = viewLesson(r); active = r; }
+    const y = $("#main").scrollTop;
+    $("#page").innerHTML = html;
+    renderToc(active);
+    const tab = query.trim() ? "home" : tabOfRoute(r);
+    document.querySelectorAll(".tabs a").forEach(a => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (active && findLesson(active)) paintQuiz(findLesson(active).l);
+    if (scrollTop) $("#main").scrollTop = 0; else $("#main").scrollTop = y;
+    const t = (active && findLesson(active)) ? findLesson(active).l.title + " · " : "";
+    document.title = t + "sblib";
+  }
+  window.addEventListener("hashchange", () => { query = ""; $("#q").value = ""; closeMenu(); render(); });
+
+  /* ---------- Sự kiện ---------- */
+  let qTimer;
+  $("#q").addEventListener("input", e => { clearTimeout(qTimer); qTimer = setTimeout(() => { query = e.target.value; render(); }, 180); });
+  document.querySelectorAll(".chip").forEach(b => b.addEventListener("click", () => {
+    filter = b.dataset.f;
+    document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+    renderToc(route());
+  }));
+  const toast = msg => { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 1800); };
+  let quizState = {};
+  $("#page").addEventListener("click", async e => {
+    const ref = e.target.closest(".ref[data-src]");
+    if (ref) {
+      const li = $("#src-" + ref.dataset.src);
+      if (li) { li.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1600); }
+      return;
+    }
+    const mark = e.target.closest("[data-mark]");
+    if (mark) {
+      const id = route(); const want = mark.dataset.mark;
+      setStatus(id, { s: statusOf(id) === want ? "todo" : want });
+      toast(statusOf(id) === "todo" ? "Đã bỏ đánh dấu" : (want === "done" ? "Đã đánh dấu đã học" : "Đã thêm vào danh sách cần ôn"));
+      return;
+    }
+    const cp = e.target.closest("[data-copy]");
+    if (cp) {
+      const pre = $("#tpl-" + cp.dataset.copy);
+      try { await navigator.clipboard.writeText(pre.textContent); toast("Đã sao chép template"); }
+      catch (err) { const sel = getSelection(); const rg = document.createRange(); rg.selectNodeContents(pre); sel.removeAllRanges(); sel.addRange(rg); toast("Đã chọn sẵn nội dung, nhấn Ctrl/⌘ + C để sao chép"); }
+      return;
+    }
+    const opt = e.target.closest(".opt");
+    if (opt) {
+      const x = findLesson(route()); if (!x) return;
+      const qi = +opt.closest(".q").dataset.q; const oi = +opt.dataset.o;
+      const st = quizState[x.l.id] = quizState[x.l.id] || {};
+      if (st[qi] != null) return;
+      st[qi] = oi;
+      paintQuiz(x.l);
+      if (Object.keys(st).length === x.l.quiz.length) {
+        const sc = x.l.quiz.filter((q, k) => st[k] === q.answer).length;
+        const prevBest = progress[x.l.id] && progress[x.l.id].q;
+        if (prevBest == null || sc > prevBest) setStatusQuiet(x.l.id, { q: sc });
+      }
+      return;
+    }
+    if (e.target.closest("[data-retry]")) { quizState[route()] = {}; render(false); }
+  });
+  function paintQuiz(l) {
+    const st = quizState[l.id] || {};
+    l.quiz.forEach((q, qi) => {
+      const qEl = document.querySelector(`.q[data-q="${qi}"]`); if (!qEl || st[qi] == null) return;
+      const oi = st[qi];
+      qEl.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; b.classList.toggle("correct", k === q.answer); b.classList.toggle("wrong", k === oi && k !== q.answer); });
+      const ex = qEl.querySelector(".explain"); ex.hidden = false; ex.textContent = (oi === q.answer ? "Đúng. " : "Chưa đúng. ") + q.explain;
+    });
+    const score = $("#score");
+    if (score && Object.keys(st).length === l.quiz.length) {
+      const sc = l.quiz.filter((q, k) => st[k] === q.answer).length;
+      score.innerHTML = `Kết quả: ${sc}/${l.quiz.length}. ${sc === l.quiz.length ? "Nắm chắc bài này." : "Xem lại phần giải thích ở câu sai."} <button class="btn" data-retry>Làm lại</button>`;
+    }
+  }
+  function setStatusQuiet(id, patch) {
+    progress[id] = Object.assign({}, progress[id], patch, { t: Date.now() });
+    persistLocal(); scheduleRemote();
+  }
+  const side = $("#side"), menuBtn = $("#menuBtn");
+  function closeMenu() { side.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
+  menuBtn.addEventListener("click", () => { const o = side.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); });
+  $("#toc").addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
+
+  /* ---------- Bảng ghi chú nổi ---------- */
+  const fab = $("#fab"), panel = $("#notePanel");
+  const np = { open: false, mode: "list", draft: null, confirm: false };
+  function ctxNow() {
+    const r = route();
+    const x = findLesson(r);
+    if (x) return { ctx: r, ctxLabel: `${x.mod.code}.${x.i + 1} ${x.l.title}` };
+    if (built(r)) return { ctx: r, ctxLabel: `${built(r).code} ${built(r).title}` };
+    return { ctx: "", ctxLabel: "" };
+  }
+  function newDraft() { return Object.assign({ id: null, title: "", body: "", pinned: false }, ctxNow()); }
+  function renderPanel() {
+    if (!np.open) return;
+    if (np.mode === "list") {
+      const all = liveNotes(); const c = ctxNow();
+      const here = c.ctx ? all.filter(n => n.ctx === c.ctx) : [];
+      const recent = all.filter(n => !here.includes(n)).slice(0, 8);
+      const item = n => `<button class="np-item" data-np-open="${esc(n.id)}"><b>${esc(n.title)}</b><span>${fmtTime(n.updated)}${n.ctxLabel ? " · " + esc(n.ctxLabel) : ""}</span></button>`;
+      const hasDraft = np.draft && !np.draft.id && (np.draft.title || np.draft.body);
+      panel.innerHTML = `<div class="np-head"><span class="grow">Ghi chú</span><a class="np-btn" href="#so-tay">Mở Sổ tay</a><button class="np-btn" data-np-close aria-label="Đóng">✕</button></div>
+        <div class="np-body">
+          <button class="np-btn primary" data-np-new>+ Ghi chú mới${c.ctxLabel ? " cho trang này" : ""}</button>
+          ${hasDraft ? `<button class="np-item" data-np-resume><b>Bản nháp chưa lưu: ${esc(np.draft.title || np.draft.body.slice(0, 40))}</b><span>Bấm để viết tiếp</span></button>` : ""}
+          ${here.length ? `<div class="np-ctx">Ghi chú của trang này</div>${here.map(item).join("")}` : ""}
+          ${recent.length ? `<div class="np-ctx">Gần đây</div>${recent.map(item).join("")}` : ""}
+          ${!all.length ? `<div class="np-empty">Chưa có ghi chú nào.</div>` : ""}
+        </div>`;
+    } else {
+      const d = np.draft;
+      panel.innerHTML = `<div class="np-head"><button class="np-btn" data-np-back aria-label="Về danh sách">←</button><span class="grow">${d.id ? "Sửa ghi chú" : "Ghi chú mới"}</span><button class="np-btn" data-np-close aria-label="Đóng">✕</button></div>
+        <div class="np-body">
+          <label for="npTitle" class="np-ctx">Tiêu đề</label>
+          <input type="text" id="npTitle" maxlength="140" value="${esc(d.title)}" placeholder="Ví dụ: Câu hỏi discovery hay dùng">
+          <label for="npBody" class="np-ctx">Nội dung</label>
+          <textarea id="npBody" maxlength="20000" placeholder="Viết ghi chú…">${esc(d.body)}</textarea>
+          <label class="np-label"><input type="checkbox" id="npPin" ${d.pinned ? "checked" : ""}> Ghim vào Cheatsheet</label>
+          ${d.ctxLabel ? `<div class="np-ctx">Gắn với: ${esc(d.ctxLabel)}</div>` : ""}
+          <div class="np-row">${np.confirm
+            ? `<span class="grow np-ctx">Xóa ghi chú này?</span><button class="np-btn danger" data-np-del-yes>Xóa</button><button class="np-btn" data-np-del-no>Thôi</button>`
+            : `<button class="np-btn primary" data-np-save>Lưu</button><span class="grow np-ctx">⌘/Ctrl + Enter để lưu</span>${d.id ? `<button class="np-btn danger" data-np-del>Xóa</button>` : ""}`}</div>
+        </div>`;
+    }
+  }
+  function syncDraft() {
+    if (np.mode !== "edit" || !np.draft) return;
+    const t = $("#npTitle"), b = $("#npBody"), p = $("#npPin");
+    if (t) np.draft.title = t.value;
+    if (b) np.draft.body = b.value;
+    if (p) np.draft.pinned = p.checked;
+  }
+  function openPanel(mode, id) {
+    np.open = true; panel.hidden = false; fab.setAttribute("aria-expanded", "true");
+    if (mode === "edit") {
+      np.mode = "edit"; np.confirm = false;
+      if (id && notes[id]) np.draft = Object.assign({}, notes[id]);
+      else if (!np.draft || np.draft.id) np.draft = newDraft();
+    } else if (mode) { np.mode = mode; }
+    renderPanel();
+    const focusEl = np.mode === "edit" ? (np.draft.title ? $("#npBody") : $("#npTitle")) : panel.querySelector("[data-np-new]");
+    if (focusEl) focusEl.focus();
+  }
+  function closePanel() { syncDraft(); np.open = false; panel.hidden = true; fab.setAttribute("aria-expanded", "false"); fab.focus(); }
+  function doSave() {
+    syncDraft();
+    const d = np.draft;
+    const body = (d.body || "").trim();
+    const title = (d.title || "").trim() || body.split("\n")[0].slice(0, 80);
+    if (!title && !body) { toast("Ghi chú đang trống"); return; }
+    const n = d.id && notes[d.id] ? Object.assign({}, notes[d.id]) : { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), created: Date.now(), ctx: d.ctx, ctxLabel: d.ctxLabel };
+    n.title = title; n.body = body; n.pinned = !!d.pinned;
+    saveNote(n);
+    np.draft = null; np.mode = "list";
+    renderPanel(); toast("Đã lưu ghi chú"); refreshIfNoteView();
+  }
+  const refreshIfNoteView = () => { if (["so-tay", "cheatsheet", "thuat-ngu"].includes(route()) || query.trim()) render(false); };
+  fab.addEventListener("click", () => np.open ? closePanel() : openPanel());
+  panel.addEventListener("click", e => {
+    const t = e.target.closest("button, a"); if (!t) return;
+    if (t.matches("[data-np-close]")) return closePanel();
+    if (t.matches("[data-np-new]")) { np.draft = null; return openPanel("edit"); }
+    if (t.matches("[data-np-resume]")) return openPanel("edit");
+    if (t.dataset.npOpen) return openPanel("edit", t.dataset.npOpen);
+    if (t.matches("[data-np-back]")) { syncDraft(); if (np.draft && np.draft.id) np.draft = null; np.mode = "list"; return renderPanel(); }
+    if (t.matches("[data-np-save]")) return doSave();
+    if (t.matches("[data-np-del]")) { syncDraft(); np.confirm = true; return renderPanel(); }
+    if (t.matches("[data-np-del-no]")) { np.confirm = false; return renderPanel(); }
+    if (t.matches("[data-np-del-yes]")) { removeNote(np.draft.id); np.draft = null; np.confirm = false; np.mode = "list"; renderPanel(); toast("Đã xóa ghi chú"); refreshIfNoteView(); return; }
+    if (t.matches('a[href="#so-tay"]')) syncDraft();
+  });
+  panel.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); closePanel(); }
+    else if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && np.mode === "edit") { e.preventDefault(); doSave(); }
+  });
+  panel.addEventListener("input", syncDraft);
+  panel.addEventListener("change", syncDraft);
+  document.addEventListener("keydown", e => {
+    if (e.key !== "n" && e.key !== "N") return;
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const a = document.activeElement;
+    if (a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName) || a.isContentEditable)) return;
+    e.preventDefault(); if (!np.open) openPanel("list");
+  });
+  window.addEventListener("hashchange", () => { if (np.open && np.mode === "list") renderPanel(); });
+
+  /* ---------- Sự kiện trong Cheatsheet và Sổ tay ---------- */
+  $("#page").addEventListener("input", e => {
+    if (e.target.id !== "csq" && e.target.id !== "nbq" && e.target.id !== "tsq") return;
+    const id = e.target.id, val = e.target.value, pos = e.target.selectionStart;
+    if (id === "csq") csFilter = val; else if (id === "tsq") tsFilter = val; else nbFilter = val;
+    render(false);
+    const el = $("#" + id); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch (err) {} }
+  });
+  $("#page").addEventListener("click", async e => {
+    const t = e.target.closest("button"); if (!t) return;
+    if (t.dataset.tsCopy) {
+      const sh = (window.LMS.toolsheets || []).find(x => x.id === t.dataset.tsCopy);
+      try { await navigator.clipboard.writeText(toolsheetText(sh)); toast("Đã sao chép bảng " + sh.title); }
+      catch (err) { toast("Trình duyệt chặn sao chép; hãy bôi đen và sao chép thủ công"); }
+    } else if (t.matches("[data-cs-copy]")) {
+      try { await navigator.clipboard.writeText(cheatsheetText()); toast("Đã sao chép cheatsheet"); }
+      catch (err) { toast("Trình duyệt chặn sao chép; hãy bôi đen và sao chép thủ công"); }
+    } else if (t.matches("[data-nb-new]")) { np.draft = null; openPanel("edit"); }
+    else if (t.dataset.nbEdit) { openPanel("edit", t.dataset.nbEdit); }
+    else if (t.dataset.nbPin) { const n = Object.assign({}, notes[t.dataset.nbPin]); n.pinned = !n.pinned; saveNote(n); render(false); toast(n.pinned ? "Đã ghim vào cheatsheet" : "Đã bỏ ghim"); }
+    else if (t.dataset.nbDel) { nbConfirm = t.dataset.nbDel; render(false); }
+    else if (t.matches("[data-nb-del-no]")) { nbConfirm = null; render(false); }
+    else if (t.dataset.nbDelYes) {
+      removeNote(t.dataset.nbDelYes); nbConfirm = null; render(false); toast("Đã xóa ghi chú");
+      if (np.draft && np.draft.id === t.dataset.nbDelYes) { np.draft = null; np.mode = "list"; renderPanel(); }
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
