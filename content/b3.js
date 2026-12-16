@@ -38,7 +38,7 @@ LMS.addModule({
       level: "Essential",
       prereq: ["b1-2"],
       sources: ["pg-glossary", "pg-constraints", "fs-model", "fs-quotas"],
-      problem: "POS của bạn đang dùng Firestore; báo cáo thì bạn quen SQL. Khách mới hỏi \"nên dùng database gì\". Không hiểu hai kiểu khác nhau thế nào thì chọn theo thói quen, và trả giá khi cần báo cáo hoặc khi dữ liệu bắt đầu lệch.",
+      problem: "App đơn hàng của bạn đang dùng Firestore; báo cáo thì bạn quen SQL. Khách mới hỏi \"nên dùng database gì\". Không hiểu hai kiểu khác nhau thế nào thì chọn theo thói quen, và trả giá khi cần báo cáo hoặc khi dữ liệu bắt đầu lệch.",
       concepts: [
         { term: "Relational database", vi: "Database quan hệ", def: "Dữ liệu tổ chức thành bảng có cột cố định, liên kết qua khóa, truy vấn bằng SQL." },
         { term: "NoSQL / Document database", vi: "Database dạng tài liệu", def: "Dữ liệu là các document chứa trường và giá trị, không bắt buộc cấu trúc cố định." },

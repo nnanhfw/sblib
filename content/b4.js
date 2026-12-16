@@ -43,7 +43,7 @@ LMS.addModule({
       level: "Essential",
       prereq: [],
       sources: ["git-what", "git-branch", "gh-pr", "conv-commits"],
-      problem: "Claude Code sửa 12 file trong một lần, POS chạy sai, bạn không biết sửa cái gì làm hỏng. Hoặc đang làm tính năng mới thì có lỗi gấp ở bản đang dùng. Git là thứ giúp bạn biết chính xác thay đổi gì, quay lại được, và làm nhiều việc song song không giẫm lên nhau.",
+      problem: "Claude Code sửa 12 file trong một lần, app đơn hàng chạy sai, bạn không biết sửa cái gì làm hỏng. Hoặc đang làm tính năng mới thì có lỗi gấp ở bản đang dùng. Git là thứ giúp bạn biết chính xác thay đổi gì, quay lại được, và làm nhiều việc song song không giẫm lên nhau.",
       concepts: [
         { term: "Repository (repo)", vi: "Kho mã", def: "Thư mục dự án cùng toàn bộ lịch sử thay đổi (thư mục .git)." },
         { term: "Commit", vi: "Lần lưu", def: "Một ảnh chụp trạng thái dự án kèm lời mô tả, có mã định danh." },
@@ -68,7 +68,7 @@ LMS.addModule({
 <pre><code>git status                 # xem file nào đã sửa
 git diff                   # xem sửa gì
 git add duong/dan/file.js  # chọn vào lần commit tới
-git commit -m "fix(pos): làm tròn tổng tiền theo đồng"</code></pre>
+git commit -m "fix(orders): làm tròn tổng tiền theo đồng"</code></pre>
 
 <h3>Nhánh và gộp</h3>
 <p>Pro Git dùng tình huống quen thuộc: đang làm tính năng trên nhánh riêng thì có lỗi gấp; bạn chuyển về nhánh chính, tạo nhánh <code>hotfix</code>, sửa, gộp vào nhánh chính, xóa nhánh hotfix rồi quay lại tính năng [[git-branch]]. Tạo và chuyển sang nhánh mới: <code>git checkout -b ten-nhanh</code> [[git-branch]].</p>
@@ -103,7 +103,7 @@ git commit -m "fix(pos): làm tròn tổng tiền theo đồng"</code></pre>
 </div>
 `,
       example: `
-<p><strong>Sửa lỗi hiển thị số tiền trên POS bằng nhánh riêng:</strong></p>
+<p><strong>Sửa lỗi hiển thị số tiền trên app đơn hàng bằng nhánh riêng:</strong></p>
 <pre><code>git checkout main
 git pull                                  # lấy bản mới nhất
 git checkout -b fix/dinh-dang-tien        # nhánh riêng
@@ -111,7 +111,7 @@ git checkout -b fix/dinh-dang-tien        # nhánh riêng
 git status
 git diff                                  # ĐỌC từng dòng thay đổi
 git add js/format.js
-git commit -m "fix(pos): hiển thị tiền có dấu chấm ngăn cách nghìn"
+git commit -m "fix(orders): hiển thị tiền có dấu chấm ngăn cách nghìn"
 git push -u origin fix/dinh-dang-tien     # đẩy lên, mở pull request
 # xem lại diff trên GitHub, gộp vào main khi đã chắc</code></pre>
 `,
@@ -126,7 +126,7 @@ git push -u origin fix/dinh-dang-tien     # đẩy lên, mở pull request
         { q: "Lệnh nào đưa thay đổi vào vùng chờ cho lần commit tới?", options: ["git commit", "git add", "git push", "git status"], answer: 1, explain: "git add chuyển thay đổi sang trạng thái staged." },
         { q: "Khi nào xảy ra merge conflict?", options: ["Khi hai nhánh sửa hai file khác nhau", "Khi cùng một phần của cùng một file bị sửa khác nhau ở hai nhánh", "Khi mất mạng", "Khi commit quá nhiều"], answer: 1, explain: "Theo Pro Git." },
         { q: "Tab nào trong pull request cho xem các dòng code thay đổi?", options: ["Conversation", "Files changed", "Insights", "Settings"], answer: 1, explain: "Files changed hiển thị diff để người xem xét." },
-        { q: "Commit message nào theo Conventional Commits?", options: ["update", "sửa lỗi", "fix(pos): làm tròn tổng tiền", "FIX!!!"], answer: 2, explain: "Định dạng type(scope): mô tả." }
+        { q: "Commit message nào theo Conventional Commits?", options: ["update", "sửa lỗi", "fix(orders): làm tròn tổng tiền", "FIX!!!"], answer: 2, explain: "Định dạng type(scope): mô tả." }
       ]
     },
 
@@ -145,7 +145,7 @@ git push -u origin fix/dinh-dang-tien     # đẩy lên, mở pull request
       level: "Practical",
       prereq: ["b1-4", "b4-1"],
       sources: ["12f-config"],
-      problem: "POS hiện là một file HTML lớn; mỗi lần nhờ AI sửa một nút, nó phải đọc cả file, dễ sửa nhầm chỗ khác, và diff thì dài khó đọc. Chia file hợp lý giúp bạn tìm lỗi nhanh, AI sửa chính xác hơn, và bàn giao cho người khác dễ hơn.",
+      problem: "App đơn hàng hiện là một file HTML lớn; mỗi lần nhờ AI sửa một nút, nó phải đọc cả file, dễ sửa nhầm chỗ khác, và diff thì dài khó đọc. Chia file hợp lý giúp bạn tìm lỗi nhanh, AI sửa chính xác hơn, và bàn giao cho người khác dễ hơn.",
       concepts: [
         { term: "Separation of concerns", vi: "Tách trách nhiệm", def: "Mỗi phần code lo một việc: hiển thị, nghiệp vụ, dữ liệu." },
         { term: "Module", vi: "Mô-đun", def: "Một nhóm code có ranh giới rõ, cung cấp chức năng cho phần khác dùng." },
@@ -162,7 +162,7 @@ git push -u origin fix/dinh-dang-tien     # đẩy lên, mở pull request
 
 <div class="practice">
 <h4>Cấu trúc gợi ý cho một web app nhỏ (HTML + JavaScript + Firebase)</h4>
-<pre><code>pos/
+<pre><code>app-don-hang/
 ├── README.md              # là gì, cài, chạy, cấu trúc, ai liên hệ
 ├── .gitignore
 ├── .env.example           # tên các biến cần có, KHÔNG có giá trị thật
@@ -234,7 +234,7 @@ git push -u origin fix/dinh-dang-tien     # đẩy lên, mở pull request
       level: "Essential",
       prereq: ["b4-1"],
       sources: ["gitignore", "12f-config", "gh-sensitive", "gh-push", "fb-apikeys"],
-      problem: "Bạn chưa đưa code POS lên GitHub vì lo lộ thông tin. Lo đúng chỗ, nhưng cần biết cái gì là bí mật thật, cái gì không, và đưa lên thế nào cho an toàn. Lộ một khóa có quyền ghi là có thể mất dữ liệu hoặc mất tiền.",
+      problem: "Bạn chưa đưa code app đơn hàng lên GitHub vì lo lộ thông tin. Lo đúng chỗ, nhưng cần biết cái gì là bí mật thật, cái gì không, và đưa lên thế nào cho an toàn. Lộ một khóa có quyền ghi là có thể mất dữ liệu hoặc mất tiền.",
       concepts: [
         { term: ".gitignore", vi: "Danh sách bỏ qua", def: "Tệp liệt kê đường dẫn Git không theo dõi." },
         { term: "Secret", vi: "Bí mật", def: "Mật khẩu, token, khóa có quyền truy cập; lộ ra là bị dùng trái phép." },
@@ -286,7 +286,7 @@ backups/</code></pre>
 </ul>
 
 <div class="practice">
-<h4>Phân loại cho POS</h4>
+<h4>Phân loại cho app đơn hàng</h4>
 <div class="table-wrap"><table>
 <thead><tr><th>Thứ</th><th>Có phải secret?</th><th>Để ở đâu</th></tr></thead>
 <tbody>
@@ -301,7 +301,7 @@ backups/</code></pre>
 </div>
 `,
       example: `
-<p><strong>Đưa POS lên repo private lần đầu, an toàn:</strong></p>
+<p><strong>Đưa app đơn hàng lên repo private lần đầu, an toàn:</strong></p>
 <ol>
   <li>Tạo <code>.gitignore</code> như mẫu trên <strong>trước</strong> khi <code>git add</code> bất cứ thứ gì.</li>
   <li>Tìm trong code các chuỗi đáng ngờ: \"key\", \"token\", \"secret\", \"password\", \"private_key\". Mỗi cái: phân loại theo bảng trên.</li>
@@ -456,7 +456,7 @@ backups/</code></pre>
   allow update: if isCancelOnly();     // chỉ cho đổi status sang 'cancelled' kèm lý do
   allow delete: if false;              // không ai được xóa
 }</code></pre>
-<p>Đoạn trên là khung minh họa; các hàm như <code>signedIn()</code>, <code>isCancelOnly()</code> và cách viết điều kiện chi tiết học ở B7 và trong task cổng an toàn POS.</p>
+<p>Đoạn trên là khung minh họa; các hàm như <code>signedIn()</code>, <code>isCancelOnly()</code> và cách viết điều kiện chi tiết học ở B7 và trong task cổng an toàn app đơn hàng.</p>
 
 <h3>Audit trail</h3>
 <p>NIST định nghĩa audit trail là bản ghi theo thời gian về các hoạt động của hệ thống, đủ chi tiết để dựng lại và xem xét chuỗi sự kiện quanh một thao tác, từ lúc bắt đầu tới kết quả [[nist-audit]].</p>
@@ -469,7 +469,7 @@ backups/</code></pre>
 </ul>
 
 <div class="practice">
-<h4>Thiết kế audit log cho POS</h4>
+<h4>Thiết kế audit log cho app đơn hàng</h4>
 <pre><code>auditLogs/{autoId} {
   at: serverTimestamp,          // KHI NÀO (giờ server, không tin giờ máy)
   uid: "...",                   // AI

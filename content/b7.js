@@ -41,7 +41,7 @@ LMS.addModule({
       level: "Essential",
       prereq: ["b1-5"],
       sources: ["owasp-authz", "fb-rbac", "fb-claims", "fb-conditions"],
-      problem: "Rules hiện tại của POS: đăng nhập là đọc ghi được mọi collection. Nghĩa là thu ngân sửa được giá, xóa được công nợ, đổi được counters. Cổng an toàn của POS yêu cầu phân quyền theo vai trò dựa trên UID trước khi thêm người dùng. Bài này là nền để làm việc đó.",
+      problem: "Rules hiện tại của app đơn hàng: đăng nhập là đọc ghi được mọi collection. Nghĩa là thu ngân sửa được giá, xóa được công nợ, đổi được counters. Cổng an toàn của app đơn hàng yêu cầu phân quyền theo vai trò dựa trên UID trước khi thêm người dùng. Bài này là nền để làm việc đó.",
       concepts: [
         { term: "Authentication (AuthN)", vi: "Xác thực", def: "Kiểm tra bạn đúng là người bạn nói (đăng nhập)." },
         { term: "Authorization (AuthZ)", vi: "Phân quyền", def: "Quyết định người đã xác thực được làm gì với tài nguyên nào." },
@@ -80,7 +80,7 @@ LMS.addModule({
 <p>Theo tài liệu Firebase, custom claims là thuộc tính gắn vào người dùng để kiểm soát truy cập, như vai trò [[fb-claims]]. Chúng <strong>chỉ được đặt từ môi trường server có đặc quyền</strong> (Admin SDK), tối đa <strong>1000 byte</strong>, và chỉ đến được client khi người dùng đăng nhập lại hoặc token được làm mới [[fb-claims]].</p>
 
 <div class="practice">
-<h4>Chọn cách nào cho POS</h4>
+<h4>Chọn cách nào cho app đơn hàng</h4>
 <ul>
   <li><strong>Document vai trò</strong> (<code>users/{uid}</code> có trường <code>role</code>): dễ làm, đổi vai trò có hiệu lực ngay, không cần server. Đổi lại mỗi lần kiểm quyền tốn một lần đọc. Bản thân collection <code>users</code> phải chặn: người dùng không được tự sửa vai trò của mình.</li>
   <li><strong>Custom claims</strong>: không tốn lượt đọc, nhưng cần một đoạn code chạy phía server để đặt, và đổi vai trò có độ trễ.</li>
@@ -90,7 +90,7 @@ LMS.addModule({
 </div>
 `,
       example: `
-<p><strong>Khung Rules phân quyền theo vai trò cho POS (minh họa để học, chưa dùng ngay):</strong></p>
+<p><strong>Khung Rules phân quyền theo vai trò cho app đơn hàng (minh họa để học, chưa dùng ngay):</strong></p>
 <pre><code>rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -196,7 +196,7 @@ service cloud.firestore {
 </div>
 `,
       example: `
-<p><strong>Thử IDOR trên chính POS của bạn (làm trên môi trường thử, không phải dữ liệu thật):</strong></p>
+<p><strong>Thử IDOR trên chính app đơn hàng của bạn (làm trên môi trường thử, không phải dữ liệu thật):</strong></p>
 <ol>
   <li>Tạo hai tài khoản thử với vai trò thu ngân.</li>
   <li>Đăng nhập tài khoản A, mở DevTools → Console, thử đọc một document mà chỉ quản lý được đọc (ví dụ hồ sơ vai trò của B).</li>
@@ -234,7 +234,7 @@ service cloud.firestore {
       level: "Practical",
       prereq: ["b7-1", "b4-3"],
       sources: ["owasp-api", "fb-apikeys"],
-      problem: "Workflow n8n có webhook nhận đơn, Apps Script có web app công khai, POS gọi thẳng Firestore, tool marketing giữ token Facebook. Mỗi chỗ là một \"cửa\" vào hệ thống. Không khóa đúng, một người lạ biết đường dẫn có thể tạo đơn giả, gửi hàng nghìn tin nhắn tốn tiền, hoặc đọc dữ liệu khách.",
+      problem: "Workflow n8n có webhook nhận đơn, Apps Script có web app công khai, app đơn hàng gọi thẳng Firestore, tool marketing giữ token Facebook. Mỗi chỗ là một \"cửa\" vào hệ thống. Không khóa đúng, một người lạ biết đường dẫn có thể tạo đơn giả, gửi hàng nghìn tin nhắn tốn tiền, hoặc đọc dữ liệu khách.",
       concepts: [
         { term: "Endpoint / Webhook", vi: "Điểm cuối / Móc nối", def: "Địa chỉ nhận request; webhook là địa chỉ để hệ thống khác gọi tới khi có sự kiện." },
         { term: "Rate limiting", vi: "Giới hạn tần suất", def: "Giới hạn số request trong một khoảng thời gian." },
@@ -307,7 +307,7 @@ service cloud.firestore {
       id: "b7-4",
       keypoints: [
         "Race condition: có một khoảng thời gian tài nguyên dùng chung bị đoạn code khác chạy đồng thời sửa mất, gây kết quả sai hoặc vượt quyền.",
-        "Ví dụ trong POS: hai người cùng bán món cuối trong kho; hai người cùng lấy số hóa đơn; bấm Lưu hai lần.",
+        "Ví dụ trong app đơn hàng: hai người cùng bán món cuối trong kho; hai người cùng lấy số hóa đơn; bấm Lưu hai lần.",
         "Chống tranh chấp: gom đọc–kiểm–ghi vào một transaction (Firestore tự chạy lại khi có xung đột).",
         "Chống trùng: khóa chống trùng (idempotency key) cho thao tác tạo; dùng mã do client tạo sẵn làm ID document, gửi lại không sinh bản thứ hai.",
         "Rules bảo vệ counter: chỉ cho tăng đúng 1, và chỉ khi document chứng từ mang số đó được tạo cùng lúc.",
@@ -353,7 +353,7 @@ service cloud.firestore {
     &amp;&amp; request.resource.data.keys().hasOnly(['next']);        // không thêm trường lạ
   allow create, delete: if false;                              // không ai tạo hay xóa counter từ app
 }</code></pre>
-<p>Mức chặt hơn: yêu cầu document hóa đơn mang số mới được tạo trong cùng lần ghi (dùng các hàm đọc trạng thái sau khi ghi của Rules). Phần này nên làm cùng mentor trong task cổng an toàn POS, có test trên Emulator.</p>
+<p>Mức chặt hơn: yêu cầu document hóa đơn mang số mới được tạo trong cùng lần ghi (dùng các hàm đọc trạng thái sau khi ghi của Rules). Phần này nên làm cùng mentor trong task cổng an toàn app đơn hàng, có test trên Emulator.</p>
 <p><strong>Phía giao diện:</strong> sau lần bấm đầu, khóa nút Lưu, hiện \"Đang lưu…\"; khi xong hiện số hóa đơn. Đây là để tiện, còn chống trùng thật nằm ở ID tạo trước và Rules.</p>
 `,
       mistakes: [
@@ -385,7 +385,7 @@ service cloud.firestore {
       level: "Practical",
       prereq: ["b3-2", "b4-5"],
       sources: ["sre-integrity"],
-      problem: "Cuối ngày tiền mặt trong két lệch với báo cáo POS 120.000 đồng; tồn cam trên hệ thống 40 thùng nhưng kiểm thực tế 37. Hệ thống tốt không phải là hệ thống không bao giờ lệch, mà là hệ thống phát hiện lệch sớm và truy được vì sao.",
+      problem: "Cuối ngày tiền mặt trong két lệch với báo cáo app đơn hàng 120.000 đồng; tồn cam trên hệ thống 40 thùng nhưng kiểm thực tế 37. Hệ thống tốt không phải là hệ thống không bao giờ lệch, mà là hệ thống phát hiện lệch sớm và truy được vì sao.",
       concepts: [
         { term: "Reconciliation", vi: "Đối soát", def: "So hai nguồn dữ liệu đáng lẽ phải khớp để phát hiện chênh lệch." },
         { term: "Invariant", vi: "Bất biến", def: "Điều kiện luôn phải đúng với dữ liệu, ví dụ tồn không âm." },
@@ -518,7 +518,7 @@ NHẬT KÝ LỖI (mỗi chênh lệch đã tìm ra nguyên nhân)
 <p>Firebase Local Emulator Suite cho chạy và tự động hóa test Security Rules ở máy. Thư viện <code>@firebase/rules-unit-testing</code> giả lập người dùng đã và chưa đăng nhập, luôn kết nối emulator và không bao giờ chạm dữ liệu thật; có hàm <code>assertSucceeds</code> và <code>assertFails</code> để khẳng định thao tác được phép hoặc bị chặn [[fb-tests]]. Lưu ý: nếu emulator không tìm thấy file rules đã khai báo, nó coi mọi project là mở [[fb-tests]], nên phải chắc chắn đã nạp đúng file.</p>
 `,
       example: `
-<p><strong>Test Rules tối thiểu cho POS (ý tưởng, viết bằng thư viện ở trên):</strong></p>
+<p><strong>Test Rules tối thiểu cho app đơn hàng (ý tưởng, viết bằng thư viện ở trên):</strong></p>
 <ul>
   <li>Chưa đăng nhập → đọc <code>orders</code>: <strong>bị chặn</strong>.</li>
   <li>Đăng nhập nhưng không có document trong <code>users</code> → đọc bất kỳ: <strong>bị chặn</strong>.</li>

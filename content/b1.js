@@ -4,7 +4,7 @@ LMS.addModule({
   id: "b1",
   code: "B1",
   title: "Kiến trúc hệ thống: Frontend, Backend, Database",
-  intro: "Module này giúp bạn nhìn một ứng dụng như một bản đồ: phần nào chạy trên máy người dùng, phần nào chạy trên server, dữ liệu nằm ở đâu, và chúng nói chuyện với nhau bằng gì. Học xong, bạn đọc được sơ đồ kiến trúc, mở được tab Network để xem một request thật, và biết vì sao POS chạy thẳng vào Firestore thì Security Rules chính là \"người gác cổng\".",
+  intro: "Module này giúp bạn nhìn một ứng dụng như một bản đồ: phần nào chạy trên máy người dùng, phần nào chạy trên server, dữ liệu nằm ở đâu, và chúng nói chuyện với nhau bằng gì. Học xong, bạn đọc được sơ đồ kiến trúc, mở được tab Network để xem một request thật, và biết vì sao app đơn hàng (dự án mẫu dùng xuyên suốt sblib: một web app quản lý đơn hàng cho shop nhỏ, viết bằng HTML + JavaScript + Firestore, có chủ shop và nhân viên; bạn có thể tự làm nó để đưa vào portfolio) chạy thẳng vào Firestore thì Security Rules chính là \"người gác cổng\".",
   checked: "18/11/2026",
 
   sources: {
@@ -104,7 +104,7 @@ LMS.addModule({
       example: `
 <p><strong>Một request tạo đơn hàng qua API (ví dụ minh họa, không phải API thật):</strong></p>
 <pre><code>POST /api/orders HTTP/1.1
-Host: pos.example.com
+Host: shop.example.com
 Content-Type: application/json
 Authorization: Bearer &lt;token&gt;
 
@@ -145,7 +145,7 @@ Content-Type: application/json
       level: "Essential",
       prereq: ["b1-1"],
       sources: ["mdn-server", "ibm-3tier"],
-      problem: "Khi POS báo sai tổng tiền, lỗi nằm ở giao diện, ở logic tính, hay ở dữ liệu? Khi khách hỏi \"làm cái web này mất bao lâu\", phần nào tốn công nhất? Không chia được hệ thống thành từng phần thì không khoanh vùng lỗi và không ước lượng được.",
+      problem: "Khi app đơn hàng báo sai tổng tiền, lỗi nằm ở giao diện, ở logic tính, hay ở dữ liệu? Khi khách hỏi \"làm cái web này mất bao lâu\", phần nào tốn công nhất? Không chia được hệ thống thành từng phần thì không khoanh vùng lỗi và không ước lượng được.",
       concepts: [
         { term: "Frontend / Client-side", vi: "Phía giao diện", def: "Code chạy trong trình duyệt: HTML, CSS, JavaScript." },
         { term: "Backend / Server-side", vi: "Phía máy chủ", def: "Code chạy trên server, xử lý dữ liệu, quyền, logic nghiệp vụ." },
@@ -184,15 +184,15 @@ Content-Type: application/json
 </div>
 `,
       example: `
-<p><strong>Tách POS sổ bán hàng thành ba phần:</strong></p>
+<p><strong>Tách app đơn hàng thành ba phần:</strong></p>
 <div class="table-wrap"><table>
-<thead><tr><th>Phần</th><th>Trong POS</th><th>Lỗi điển hình ở phần này</th></tr></thead>
+<thead><tr><th>Phần</th><th>Trong app đơn hàng</th><th>Lỗi điển hình ở phần này</th></tr></thead>
 <tbody>
 <tr><td>Frontend</td><td>File HTML: màn hình bán hàng, ô nhập số lượng, nút Lưu</td><td>Hiển thị sai, nút không bấm được, định dạng số tiền lệch</td></tr>
 <tr><td>Logic nghiệp vụ</td><td>Tính tổng, cấp số hóa đơn, trừ kho, ghi công nợ</td><td>Tổng sai, số hóa đơn trùng, tồn kho lệch</td></tr>
 <tr><td>Database</td><td>Firestore: products, orders, inventoryTx, counters…</td><td>Thiếu trường, dữ liệu cũ sai định dạng, quyền ghi quá rộng</td></tr>
 </tbody></table></div>
-<p>POS hiện tại không có backend riêng: trình duyệt nói chuyện thẳng với Firestore. Điều này khác kiến trúc ba tầng cổ điển, và bài B1.5 giải thích vì sao khi đó Security Rules phải gánh vai trò \"tầng giữa\".</p>
+<p>App đơn hàng hiện tại không có backend riêng: trình duyệt nói chuyện thẳng với Firestore. Điều này khác kiến trúc ba tầng cổ điển, và bài B1.5 giải thích vì sao khi đó Security Rules phải gánh vai trò \"tầng giữa\".</p>
 `,
       mistakes: [
         "Chỉ ẩn nút trên giao diện để \"phân quyền\". Người dùng rành máy vẫn gửi request được; phải chặn ở phía sau.",
@@ -280,7 +280,7 @@ Content-Type: application/json
   <li>Gõ một đường dẫn không tồn tại trên cùng trang web (thêm /abc-xyz vào cuối địa chỉ). Xem status code của request đầu tiên.</li>
   <li>Ghi vào Sổ tay: 3 điều bạn thấy, và một câu hỏi chưa hiểu.</li>
 </ol>
-<p><strong>Áp dụng cho POS:</strong> khi nhân viên báo \"bấm Lưu không được\", việc đầu tiên là mở Console và Network trên máy đó, bấm lại nút Lưu, và chụp màn hình dòng request lỗi cùng thông báo đỏ trong Console. Chụp như vậy đáng giá hơn mười câu mô tả.</p>
+<p><strong>Áp dụng cho app đơn hàng:</strong> khi nhân viên báo \"bấm Lưu không được\", việc đầu tiên là mở Console và Network trên máy đó, bấm lại nút Lưu, và chụp màn hình dòng request lỗi cùng thông báo đỏ trong Console. Chụp như vậy đáng giá hơn mười câu mô tả.</p>
 `,
       mistakes: [
         "Mở DevTools sau khi lỗi đã xảy ra rồi không thấy gì. Phải mở Network trước, rồi mới thao tác lại.",
@@ -388,7 +388,7 @@ Content-Type: application/json
       level: "Essential",
       prereq: ["b1-2"],
       sources: ["gcloud-serverless", "firebase-rules", "supabase-rls"],
-      problem: "POS của bạn là một file HTML nói chuyện thẳng với Firestore, không có backend riêng. Cách này nhanh và rẻ, nhưng nếu không hiểu ai đang \"gác cổng\" dữ liệu thì bất kỳ ai đăng nhập được đều có thể sửa, xóa chứng từ. Đây là kiến trúc bạn sẽ gặp rất nhiều khi làm tool cho doanh nghiệp nhỏ.",
+      problem: "App đơn hàng của bạn là một file HTML nói chuyện thẳng với Firestore, không có backend riêng. Cách này nhanh và rẻ, nhưng nếu không hiểu ai đang \"gác cổng\" dữ liệu thì bất kỳ ai đăng nhập được đều có thể sửa, xóa chứng từ. Đây là kiến trúc bạn sẽ gặp rất nhiều khi làm tool cho doanh nghiệp nhỏ.",
       concepts: [
         { term: "Serverless", vi: "Phi máy chủ", def: "Mô hình đám mây trong đó nhà cung cấp tự cấp phát và mở rộng tài nguyên; bạn không quản lý server." },
         { term: "BaaS (Backend-as-a-Service)", vi: "Backend dạng dịch vụ", def: "Dịch vụ cho sẵn các phần backend như database, đăng nhập, lưu file qua thư viện và API." },
@@ -431,14 +431,14 @@ Content-Type: application/json
 </ul>
 
 <div class="practice">
-<h4>Hệ quả cho POS và mọi tool dùng BaaS</h4>
+<h4>Hệ quả cho app đơn hàng và mọi tool dùng BaaS</h4>
 <ul>
   <li>Rules kiểu \"đăng nhập là đọc ghi được tất cả\" tương đương không có phân quyền: mọi tài khoản đều xóa được chứng từ.</li>
   <li>Đăng nhập (authentication) chỉ trả lời \"bạn là ai\". Phân quyền (authorization) trả lời \"bạn được làm gì\" và phải viết trong rules, ví dụ theo UID hoặc vai trò.</li>
   <li>Rules là nơi thực thi nguyên tắc kế toán: cho tạo chứng từ, không cho xóa; chỉ cho sửa trường trạng thái sang \"đã hủy\"; bắt buộc có createdBy trùng với người đang đăng nhập.</li>
   <li>Không bao giờ đặt khóa quản trị (service account, secret key) trong file HTML hay repo công khai.</li>
 </ul>
-<p>Cú pháp viết rules cụ thể học ở B7 và trong task POS của sổ tiến độ.</p>
+<p>Cú pháp viết rules cụ thể học ở B7 và trong task app đơn hàng của sổ tiến độ.</p>
 </div>
 `,
       example: `

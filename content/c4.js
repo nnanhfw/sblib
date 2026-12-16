@@ -35,7 +35,7 @@ LMS.addModule({
       prereq: ["a3-5", "c3-3"],
       sources: ["cc-memory", "cc-security"],
       templates: [
-        { title: "CLAUDE.md mẫu cho dự án POS", text: `# POS sổ bán hàng (HTML + Firestore)
+        { title: "CLAUDE.md mẫu cho dự án app đơn hàng", text: `# App đơn hàng (HTML + Firestore)
 
 ## Bối cảnh
 - App nội bộ, 2–3 người dùng. Dữ liệu tiền, công nợ, tồn kho là dữ liệu thật.
@@ -101,7 +101,7 @@ LMS.addModule({
 <div class="practice">
 <h4>Gắn với nguyên tắc dự án</h4>
 <ul>
-  <li>Đưa <strong>quy tắc kế toán</strong> (không xóa chứng từ, có createdBy/createdAt, tiền số nguyên, ngày theo giờ VN) vào CLAUDE.md của POS. Đây là thứ AI hay \"quên\" nhất.</li>
+  <li>Đưa <strong>quy tắc kế toán</strong> (không xóa chứng từ, có createdBy/createdAt, tiền số nguyên, ngày theo giờ VN) vào CLAUDE.md của app đơn hàng. Đây là thứ AI hay \"quên\" nhất.</li>
   <li>CLAUDE.md không thay được Security Rules: Claude có thể làm sai dù đã được dặn. Lớp bảo vệ thật vẫn là rules + đọc diff (C3.3).</li>
   <li>Mỗi lần phải sửa cùng một lỗi của AI hai lần: thêm một dòng vào CLAUDE.md.</li>
 </ul>
@@ -148,13 +148,13 @@ LMS.addModule({
       prereq: ["c4-1", "a3-5"],
       sources: ["cc-skills", "cc-subagents"],
       templates: [
-        { title: "Subagent đọc duyệt thay đổi POS (chỉ đọc)", text: `---
-name: pos-reviewer
-description: Đọc duyệt thay đổi chưa commit của dự án POS trước khi merge. Dùng khi người dùng hỏi review diff, kiểm tra thay đổi, hoặc trước khi commit.
+        { title: "Subagent đọc duyệt thay đổi app đơn hàng (chỉ đọc)", text: `---
+name: orders-reviewer
+description: Đọc duyệt thay đổi chưa commit của dự án app đơn hàng trước khi merge. Dùng khi người dùng hỏi review diff, kiểm tra thay đổi, hoặc trước khi commit.
 tools: Read, Glob, Grep, Bash(git diff *), Bash(git status *)
 ---
 
-Bạn là người đọc duyệt code cho app POS (HTML + Firestore) quản lý tiền, công nợ, tồn kho.
+Bạn là người đọc duyệt code cho app đơn hàng (HTML + Firestore) quản lý tiền, công nợ, tồn kho.
 Chỉ đọc. Không sửa file. Không chạy lệnh ghi.
 
 Quy trình:
@@ -221,7 +221,7 @@ name: helper
 description: Giúp đỡ.
 ---
 Bạn là trợ lý. Review code và sửa luôn mọi lỗi tìm thấy, kể cả firestore.rules.</code></pre>
-<p><em>Đáp án:</em> (1) <code>description</code> \"Giúp đỡ\" không nói khi nào dùng, Claude không biết lúc nào giao việc. (2) Không giới hạn <code>tools</code>, mà prompt lại bảo \"sửa luôn\", kể cả rules: một vai review không nên có quyền ghi, nhất là vùng nhạy cảm. (3) Không nói trả về gì. So với template \"pos-reviewer\": mô tả rõ thời điểm dùng, chỉ đọc, quy trình cụ thể, định dạng kết quả.</p>
+<p><em>Đáp án:</em> (1) <code>description</code> \"Giúp đỡ\" không nói khi nào dùng, Claude không biết lúc nào giao việc. (2) Không giới hạn <code>tools</code>, mà prompt lại bảo \"sửa luôn\", kể cả rules: một vai review không nên có quyền ghi, nhất là vùng nhạy cảm. (3) Không nói trả về gì. So với template \"orders-reviewer\": mô tả rõ thời điểm dùng, chỉ đọc, quy trình cụ thể, định dạng kết quả.</p>
 `,
       mistakes: [
         "Viết description mơ hồ, skill/subagent không bao giờ được chọn.",
@@ -293,7 +293,7 @@ Bạn là trợ lý. Review code và sửa luôn mọi lỗi tìm thấy, kể c
 </ul>
 
 <div class="practice">
-<h4>Hook gợi ý cho dự án POS</h4>
+<h4>Hook gợi ý cho dự án app đơn hàng</h4>
 <ul>
   <li><strong>PreToolUse chặn sửa</strong>: <code>.env</code>, file cấu hình trỏ tới dự án Firebase thật, file backup.</li>
   <li><strong>PostToolUse</strong> sau khi sửa <code>firestore.rules</code>: chạy bộ test rules trên emulator, để lỗi lộ ngay.</li>

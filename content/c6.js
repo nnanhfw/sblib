@@ -138,7 +138,7 @@ ModuleNotFoundError: No module named 'pandas'</code></pre>
       level: "Essential",
       prereq: ["c6-1", "c1-5"],
       sources: ["py-csv", "py-json", "pd-readexcel", "py-io"],
-      problem: "Dữ liệu của bạn đến từ khắp nơi: file Excel kế toán, CSV xuất từ POS, JSON từ API. Mỗi định dạng có một bẫy riêng: CSV đọc ra toàn chữ, JSON làm tiếng Việt thành \\u1ea1, Excel làm mất số 0 đầu mã. Biết bẫy là tránh được lỗi số liệu ngay từ bước đọc.",
+      problem: "Dữ liệu của bạn đến từ khắp nơi: file Excel kế toán, CSV xuất từ app đơn hàng, JSON từ API. Mỗi định dạng có một bẫy riêng: CSV đọc ra toàn chữ, JSON làm tiếng Việt thành \\u1ea1, Excel làm mất số 0 đầu mã. Biết bẫy là tránh được lỗi số liệu ngay từ bước đọc.",
       concepts: [
         { term: "CSV", vi: "Giá trị ngăn bằng dấu phẩy", def: "File văn bản, mỗi dòng một bản ghi, các cột ngăn bằng dấu phẩy (hoặc dấu khác)." },
         { term: "Encoding (UTF-8)", vi: "Bảng mã", def: "Cách chuyển chữ thành byte; UTF-8 giữ được tiếng Việt." },

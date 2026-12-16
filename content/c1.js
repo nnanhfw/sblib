@@ -4,7 +4,7 @@ LMS.addModule({
   id: "c1",
   code: "C1",
   title: "Nền tảng đọc code",
-  intro: "Module cho người chưa học lập trình. Mục tiêu không phải viết code từ đầu, mà là đọc được code do AI hoặc người khác viết: biết từng dòng làm gì, đoán được kết quả, và nhận ra chỗ đáng ngờ. Mỗi khái niệm có JavaScript (dùng trong POS, Apps Script, n8n) và Python (dùng cho dữ liệu) đặt cạnh nhau, vì hai ngôn ngữ giống nhau ở ý tưởng, chỉ khác cách viết. Cách học: đọc ví dụ, tự đoán kết quả trước, rồi mới xem đáp án.",
+  intro: "Module cho người chưa học lập trình. Mục tiêu không phải viết code từ đầu, mà là đọc được code do AI hoặc người khác viết: biết từng dòng làm gì, đoán được kết quả, và nhận ra chỗ đáng ngờ. Mỗi khái niệm có JavaScript (dùng trong app đơn hàng, Apps Script, n8n) và Python (dùng cho dữ liệu) đặt cạnh nhau, vì hai ngôn ngữ giống nhau ở ý tưởng, chỉ khác cách viết. Cách học: đọc ví dụ, tự đoán kết quả trước, rồi mới xem đáp án. Ví dụ trong các bài dùng \"app đơn hàng\": dự án mẫu xuyên suốt sblib, một web app quản lý đơn hàng cho shop nhỏ (HTML + JavaScript + Firestore, có chủ shop và nhân viên). Bạn có thể tự làm nó để đưa vào portfolio.",
   checked: "18/11/2026",
 
   sources: {
@@ -60,7 +60,7 @@ LMS.addModule({
 </ul>
 
 <h3>Ba lớp của một trang web</h3>
-<p>MDN mô tả HTML là cấu trúc và ý nghĩa nội dung, CSS là quy tắc trình bày, JavaScript là lớp thứ ba tạo hành vi: ví dụ HTML tạo nút, CSS tô màu nút, JavaScript làm nút phản hồi khi bấm [[mdn-whatjs]]. Khi đọc POS, mỗi lỗi thường nằm gọn ở một lớp: sai chữ, sai bố cục, hay sai hành vi.</p>
+<p>MDN mô tả HTML là cấu trúc và ý nghĩa nội dung, CSS là quy tắc trình bày, JavaScript là lớp thứ ba tạo hành vi: ví dụ HTML tạo nút, CSS tô màu nút, JavaScript làm nút phản hồi khi bấm [[mdn-whatjs]]. Khi đọc app đơn hàng, mỗi lỗi thường nằm gọn ở một lớp: sai chữ, sai bố cục, hay sai hành vi.</p>
 
 <h3>Chú thích và khối lệnh</h3>
 <div class="table-wrap"><table>
@@ -143,7 +143,7 @@ console.log(total - discount);
       level: "Essential",
       prereq: ["c1-1"],
       sources: ["mdn-grammar", "mdn-eq", "mdn-wrong", "py-intro", "py-errors", "py-float"],
-      problem: "Màn hình POS hiện tổng tiền \"150000200000\" thay vì 350.000. Hoặc báo cáo lệch 1 đồng sau khi cộng 300 dòng. Cả hai lỗi đều đến từ kiểu dữ liệu: máy coi số là chữ, hoặc số thập phân không chính xác. Đọc được kiểu dữ liệu là bắt được loại lỗi phổ biến nhất trong code liên quan tới tiền.",
+      problem: "Màn hình app đơn hàng hiện tổng tiền \"150000200000\" thay vì 350.000. Hoặc báo cáo lệch 1 đồng sau khi cộng 300 dòng. Cả hai lỗi đều đến từ kiểu dữ liệu: máy coi số là chữ, hoặc số thập phân không chính xác. Đọc được kiểu dữ liệu là bắt được loại lỗi phổ biến nhất trong code liên quan tới tiền.",
       concepts: [
         { term: "Variable", vi: "Biến", def: "Tên đặt cho một giá trị để dùng lại." },
         { term: "Assignment", vi: "Phép gán", def: "Đặt giá trị cho biến bằng dấu =." },
@@ -357,7 +357,7 @@ function sumLines(lines) {
       level: "Essential",
       prereq: ["c1-3"],
       sources: ["mdn-func", "py-control"],
-      problem: "File POS có hàng chục hàm: calcTotal, saveOrder, cancelOrder, renderTable. Bạn không cần đọc hết thân từng hàm; nếu đọc đúng tên, đầu vào, đầu ra và tác dụng phụ, bạn biết hàm nào vô hại (chỉ hiển thị) và hàm nào đụng tới tiền, kho, công nợ.",
+      problem: "File app đơn hàng có hàng chục hàm: calcTotal, saveOrder, cancelOrder, renderTable. Bạn không cần đọc hết thân từng hàm; nếu đọc đúng tên, đầu vào, đầu ra và tác dụng phụ, bạn biết hàm nào vô hại (chỉ hiển thị) và hàm nào đụng tới tiền, kho, công nợ.",
       concepts: [
         { term: "Function", vi: "Hàm", def: "Đoạn code có tên, thực hiện một việc, gọi được nhiều lần." },
         { term: "Parameter / Argument", vi: "Tham số / Đối số", def: "Tên đầu vào khi định nghĩa / giá trị thật truyền vào khi gọi." },
@@ -459,7 +459,7 @@ console.log(result);</code></pre>
       level: "Essential",
       prereq: ["c1-4"],
       sources: ["mdn-arrays", "mdn-json", "mdn-eq", "py-ds", "py-intro"],
-      problem: "Mọi dữ liệu trong POS là danh sách các object: đơn hàng có danh sách dòng hàng, mỗi dòng có mã, số lượng, đơn giá. Firestore, API, n8n, AI structured output đều trao đổi JSON. Đọc được dữ liệu lồng nhau như order.lines[0].price là đọc được nửa số code nghiệp vụ.",
+      problem: "Mọi dữ liệu trong app đơn hàng là danh sách các object: đơn hàng có danh sách dòng hàng, mỗi dòng có mã, số lượng, đơn giá. Firestore, API, n8n, AI structured output đều trao đổi JSON. Đọc được dữ liệu lồng nhau như order.lines[0].price là đọc được nửa số code nghiệp vụ.",
       concepts: [
         { term: "Array / List", vi: "Mảng / Danh sách", def: "Dãy giá trị có thứ tự, truy cập theo số thứ tự (chỉ số)." },
         { term: "Index", vi: "Chỉ số", def: "Số thứ tự của phần tử, bắt đầu từ 0." },
@@ -640,14 +640,14 @@ KeyError: 'price'</code></pre>
       example: `
 <p><strong>Bài tập đọc: đọc lỗi và đoán nguyên nhân.</strong></p>
 <pre><code>Uncaught TypeError: Cannot read properties of undefined (reading 'price')
-    at calcTotal (pos.js:142:31)
-    at HTMLButtonElement.onCheckout (pos.js:210:5)</code></pre>
+    at calcTotal (orders.js:142:31)
+    at HTMLButtonElement.onCheckout (orders.js:210:5)</code></pre>
 <ol>
   <li>Loại lỗi gì, đang đọc thuộc tính nào?</li>
   <li>Lỗi xảy ra trong hàm nào, dòng nào? Ai gọi hàm đó?</li>
   <li>Giả thuyết hợp lý nhất?</li>
 </ol>
-<p><em>Đáp án:</em> (1) TypeError: đọc <code>price</code> trên một giá trị <code>undefined</code>. (2) Trong <code>calcTotal</code> ở pos.js dòng 142; được gọi từ <code>onCheckout</code> dòng 210, tức khi bấm nút thanh toán. (3) Có một dòng hàng (hoặc sản phẩm tra theo mã) không tồn tại, ví dụ giỏ có dòng trống hoặc mã sản phẩm đã đổi. Kiểm chứng: in giỏ hàng ra ngay trước dòng 142.</p>
+<p><em>Đáp án:</em> (1) TypeError: đọc <code>price</code> trên một giá trị <code>undefined</code>. (2) Trong <code>calcTotal</code> ở orders.js dòng 142; được gọi từ <code>onCheckout</code> dòng 210, tức khi bấm nút thanh toán. (3) Có một dòng hàng (hoặc sản phẩm tra theo mã) không tồn tại, ví dụ giỏ có dòng trống hoặc mã sản phẩm đã đổi. Kiểm chứng: in giỏ hàng ra ngay trước dòng 142.</p>
 `,
       mistakes: [
         "Chỉ đọc chữ đỏ đầu tiên, bỏ qua tên file và số dòng.",

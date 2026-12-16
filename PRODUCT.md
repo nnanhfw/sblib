@@ -23,7 +23,7 @@ Success means a learner finishes a lesson able to apply it straight away, has sk
 
 ## Positioning
 
-Not a general course. The curriculum is tied to real work: the roadmap maps each concrete task (making the POS safe, sales/debt reports, daily reconciliation, the Facebook marketing workflow) to the lessons and cheatsheets needed for it. The learning order is core lessons first, then lessons by task, not A → B → C. Every piece of knowledge is cited from official sources with the date it was checked, so learners can trust it and verify it themselves.
+Not a general course. The curriculum is tied to real work: the roadmap maps each concrete task (securing a small-shop order app, sales/debt reports, daily reconciliation, the Facebook marketing workflow) to the lessons and cheatsheets needed for it. The learning order is core lessons first, then lessons by task, not A → B → C. Every piece of knowledge is cited from official sources with the date it was checked, so learners can trust it and verify it themselves.
 
 ## Operating Context
 
@@ -31,14 +31,14 @@ Not a general course. The curriculum is tied to real work: the roadmap maps each
 - Supporting surfaces: Lộ trình (the roadmap: core lessons plus a task → lessons map), Sổ tay (quick notes), Cheatsheet (tool reference sheets: SQL, Sheets, Python, Git, Firestore rules, terminal…).
 - Each lesson has 6 parts: the real-world problem, concepts, content and examples, common mistakes, self-check, sources.
 - Learners mark **Đã học** (done) or **Cần ôn** (needs review); skill levels L1–L3 and project evidence are recorded in the Sổ tiến độ (progress log).
-- Real-work context used in exercises: the POS (Firebase/Firestore), sales and reconciliation reports, the Facebook marketing workflow on n8n.
+- Real-work context used in exercises: portfolio-sized projects a beginner can build and show: a small-shop order app (HTML + JavaScript + Firestore, owner and staff roles), sales and reconciliation reports, a Facebook marketing workflow on n8n. Never the owner's private projects; the shared example is the generic "app đơn hàng".
 
 ## Capabilities and Constraints
 
 - Current implementation: plain HTML + JS, `index.html` + `content/<id>.js` (each module calls `LMS.addModule`, and the table of contents lives in `content/curriculum.js`), hosted as a static site (`.nojekyll`). Progress and notes are stored in localStorage.
 - **Source citations are mandatory and must be kept:** `[[key]]` references point to sources at the end of the lesson, each module records the date its sources were checked, and `class="practice"` blocks (*Kinh nghiệm làm nghề*, field experience) are marked as advice from practice, separate from cited knowledge. Gamification and redesigns must not blur this line.
 - **Gamification is personal only:** streaks, XP, levels, badges and practice exercises. Each person sees only their own progress, with no accounts and no server. No team leaderboard.
-- "Practical" means: exercises based on real work (POS, reconciliation, Facebook workflow), every lesson ends with something to apply right away (a template, checklist or command), skills are measurable (L1–L3, project evidence), and learners can step into a real project afterwards.
+- "Practical" means: exercises based on portfolio-sized real projects (order app, reconciliation, Facebook workflow), every lesson ends with something to apply right away (a template, checklist or command), skills are measurable (L1–L3, project evidence), and learners can step into a real project afterwards.
 - Not confirmed as fixed constraints (open for future decisions): keeping plain HTML/JS with no build step, keeping data only in the browser, and keeping the interface Vietnamese-only. The current content is in Vietnamese, with technical terms in English.
 
 ## Evidence on Hand

@@ -4,7 +4,7 @@ LMS.addModule({
   id: "c2",
   code: "C2",
   title: "Đọc từng ngôn ngữ",
-  intro: "C1 dạy ý tưởng chung; C2 đi vào từng ngôn ngữ bạn gặp trong dự án: HTML, CSS, JavaScript trên trình duyệt, Python cho dữ liệu, SQL và Firestore Security Rules. Mỗi bài: đọc cấu trúc cơ bản, các mẫu hay gặp trong code POS hoặc báo cáo, và những chỗ thường sai hoặc nguy hiểm khi đọc lại code do AI viết.",
+  intro: "C1 dạy ý tưởng chung; C2 đi vào từng ngôn ngữ bạn gặp trong dự án: HTML, CSS, JavaScript trên trình duyệt, Python cho dữ liệu, SQL và Firestore Security Rules. Mỗi bài: đọc cấu trúc cơ bản, các mẫu hay gặp trong code app đơn hàng hoặc báo cáo, và những chỗ thường sai hoặc nguy hiểm khi đọc lại code do AI viết.",
   checked: "18/11/2026",
 
   sources: {
@@ -44,7 +44,7 @@ LMS.addModule({
       level: "Essential",
       prereq: ["c1-1"],
       sources: ["mdn-html", "mdn-formval"],
-      problem: "POS là một file HTML. Lỗi \"bấm nút không có gì xảy ra\", \"ô số lượng cho nhập chữ\", \"màn hình vỡ bố cục\" thường bắt đầu từ HTML: thiếu thẻ đóng, sai id, form thiếu ràng buộc. Đây là phần dễ đọc nhất và là chỗ bạn tự sửa được lỗi hiển thị đơn giản.",
+      problem: "App đơn hàng là một file HTML. Lỗi \"bấm nút không có gì xảy ra\", \"ô số lượng cho nhập chữ\", \"màn hình vỡ bố cục\" thường bắt đầu từ HTML: thiếu thẻ đóng, sai id, form thiếu ràng buộc. Đây là phần dễ đọc nhất và là chỗ bạn tự sửa được lỗi hiển thị đơn giản.",
       concepts: [
         { term: "Element / Tag", vi: "Phần tử / Thẻ", def: "Một khối nội dung có thẻ mở và thẻ đóng, ví dụ <p>…</p>." },
         { term: "Attribute", vi: "Thuộc tính", def: "Thông tin bổ sung trong thẻ mở, dạng ten=\"gia_tri\"." },
@@ -96,7 +96,7 @@ LMS.addModule({
 </ul>
 
 <div class="practice">
-<h4>Với POS dùng Firestore</h4>
+<h4>Với app đơn hàng dùng Firestore</h4>
 <p>\"Phía server\" ở đây chính là <strong>Security Rules</strong> (C2.6): rules phải chặn số âm, sai kiểu, sai người tạo, dù form đã chặn rồi. Form chỉ để người dùng nhập đúng dễ hơn.</p>
 <h4>Khi đọc HTML, kiểm nhanh</h4>
 <ul>
@@ -146,7 +146,7 @@ LMS.addModule({
       level: "Practical",
       prereq: ["c2-1"],
       sources: ["mdn-css", "mdn-cascade", "mdn-box"],
-      problem: "Bạn sửa màu nút \"Lưu đơn\" trong CSS mà nút vẫn không đổi màu; hoặc bảng tràn khỏi màn hình điện thoại. CSS hiếm khi gây mất dữ liệu, nhưng là nguồn của phần lớn \"lỗi hiển thị nhỏ\" trong POS. Hiểu luật thắng thua của CSS là tự sửa được.",
+      problem: "Bạn sửa màu nút \"Lưu đơn\" trong CSS mà nút vẫn không đổi màu; hoặc bảng tràn khỏi màn hình điện thoại. CSS hiếm khi gây mất dữ liệu, nhưng là nguồn của phần lớn \"lỗi hiển thị nhỏ\" trong app đơn hàng. Hiểu luật thắng thua của CSS là tự sửa được.",
       concepts: [
         { term: "Selector", vi: "Bộ chọn", def: "Phần chọn phần tử nào được áp kiểu." },
         { term: "Declaration", vi: "Khai báo", def: "Cặp thuộc_tính: giá_trị, ví dụ color: red." },
@@ -228,7 +228,7 @@ button      { background: gray; }
       level: "Essential",
       prereq: ["c2-1", "c1-6"],
       sources: ["mdn-dom", "mdn-events", "mdn-innerhtml", "mdn-promises"],
-      problem: "Phần lớn code POS có dạng: \"khi bấm nút này → đọc các ô nhập → gửi lên Firestore → vẽ lại bảng\". Đọc được ba mẫu DOM, sự kiện, bất đồng bộ là đọc được phần lớn file app.js, và nhận ra hai lỗi nguy hiểm nhất: innerHTML với dữ liệu người dùng, và quên chờ kết quả ghi.",
+      problem: "Phần lớn code app đơn hàng có dạng: \"khi bấm nút này → đọc các ô nhập → gửi lên Firestore → vẽ lại bảng\". Đọc được ba mẫu DOM, sự kiện, bất đồng bộ là đọc được phần lớn file app.js, và nhận ra hai lỗi nguy hiểm nhất: innerHTML với dữ liệu người dùng, và quên chờ kết quả ghi.",
       concepts: [
         { term: "DOM", vi: "Mô hình đối tượng tài liệu", def: "Cây các nút (phần tử, chữ) đại diện cho trang, để JavaScript đọc và sửa." },
         { term: "querySelector", vi: "Hàm tìm phần tử", def: "Tìm phần tử đầu tiên khớp bộ chọn CSS." },
@@ -291,7 +291,7 @@ row.appendChild(td);</code></pre>
 }</code></pre>
 
 <div class="practice">
-<h4>Mẫu cần soi khi đọc code POS</h4>
+<h4>Mẫu cần soi khi đọc code app đơn hàng</h4>
 <ul>
   <li><code>innerHTML</code> + dữ liệu từ người dùng hoặc database (tên khách, ghi chú) → nghi XSS.</li>
   <li>Ghi Firestore (<code>addDoc</code>, <code>setDoc</code>, <code>updateDoc</code>, <code>runTransaction</code>) không có <code>await</code> → báo \"Đã lưu\" trước khi lưu xong, hoặc không biết lưu thất bại.</li>
@@ -533,7 +533,7 @@ GROUP BY c.name;</code></pre>
       level: "Essential",
       prereq: ["c0-5", "b7-1"],
       sources: ["fs-structure", "fs-conditions"],
-      problem: "Đây là file quan trọng nhất trong POS: nó quyết định ai được đọc, tạo, sửa, xóa đơn hàng, công nợ, tồn kho. Theo nguyên tắc dự án, trước khi rules lên dữ liệu thật bạn phải tự giải thích được từng dòng. Bài này dạy đọc rules và nhận ra lỗ hổng phổ biến nhất: một dòng rộng mở cả database.",
+      problem: "Đây là file quan trọng nhất trong app đơn hàng: nó quyết định ai được đọc, tạo, sửa, xóa đơn hàng, công nợ, tồn kho. Theo nguyên tắc dự án, trước khi rules lên dữ liệu thật bạn phải tự giải thích được từng dòng. Bài này dạy đọc rules và nhận ra lỗ hổng phổ biến nhất: một dòng rộng mở cả database.",
       concepts: [
         { term: "match", vi: "Khớp đường dẫn", def: "Chọn document (theo đường dẫn) mà các rule bên trong áp dụng." },
         { term: "Wildcard {id}", vi: "Ký tự đại diện", def: "Biến thay cho mọi ID trong một collection, ví dụ {orderId}." },
@@ -588,7 +588,7 @@ service cloud.firestore {
   <li><code>create</code> có ép <code>createdBy == request.auth.uid</code> không, để không ai ghi thay tên người khác?</li>
   <li><code>update</code> có chặn sửa trường không được sửa (số tiền, ngày, người tạo) bằng cách so <code>request.resource.data</code> với <code>resource.data</code> không?</li>
   <li>Có kiểm kiểu và miền giá trị không (số tiền là số, không âm)?</li>
-  <li>\"Đã đăng nhập\" có được coi là đủ quyền không? Nếu đăng ký tài khoản đang mở, ai cũng tự tạo tài khoản và đăng nhập được (cổng an toàn của POS).</li>
+  <li>\"Đã đăng nhập\" có được coi là đủ quyền không? Nếu đăng ký tài khoản đang mở, ai cũng tự tạo tài khoản và đăng nhập được (cổng an toàn của app đơn hàng).</li>
 </ol>
 <p>Thử từng câu bằng emulator (C0.5) với tài khoản thử của từng vai trò trước khi đưa lên dữ liệu thật.</p>
 </div>
