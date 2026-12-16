@@ -48,7 +48,7 @@ LMS.addModule({
 <p>Một nhà hàng có <strong>bảng hiệu và thực đơn dán ngoài cửa</strong> (website), <strong>quầy order tại chỗ</strong> (web app), <strong>quầy order mang theo được, mất điện vẫn ghi phiếu rồi đồng bộ sau</strong> (PWA), và <strong>một chi nhánh xây riêng có bếp riêng</strong> (app native). Cái nào cũng có ích, nhưng chi phí khác hẳn nhau.</p>
 
 <h3>Website và web app</h3>
-<p>MDN phân biệt trang tĩnh (trả nội dung cố định) và trang động (tạo nội dung khi cần, thường từ database) [[mdn-server]]. Web app là trang động mà người dùng làm việc trên đó: nhập đơn, xem báo cáo, duyệt chứng từ. POS của bạn là một web app.</p>
+<p>MDN phân biệt trang tĩnh (trả nội dung cố định) và trang động (tạo nội dung khi cần, thường từ database) [[mdn-server]]. Web app là trang động mà người dùng làm việc trên đó: nhập đơn, xem báo cáo, duyệt chứng từ. App đơn hàng của bạn là một web app.</p>
 
 <h3>PWA</h3>
 <p>Theo MDN [[mdn-pwa]]:</p>

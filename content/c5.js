@@ -61,8 +61,8 @@ LMS.addModule({
 <div class="table-wrap"><table>
 <thead><tr><th>Ký hiệu</th><th>Nghĩa</th><th>Ví dụ</th></tr></thead>
 <tbody>
-<tr><td><code>/</code> ở đầu</td><td>Gốc ổ đĩa (đường dẫn tuyệt đối)</td><td><code>/Users/ten/pos</code></td></tr>
-<tr><td><code>~</code></td><td>Thư mục nhà của bạn</td><td><code>~/pos</code></td></tr>
+<tr><td><code>/</code> ở đầu</td><td>Gốc ổ đĩa (đường dẫn tuyệt đối)</td><td><code>/Users/ten/app-don-hang</code></td></tr>
+<tr><td><code>~</code></td><td>Thư mục nhà của bạn</td><td><code>~/app-don-hang</code></td></tr>
 <tr><td><code>.</code></td><td>Thư mục hiện tại</td><td><code>./scripts/run.sh</code></td></tr>
 <tr><td><code>..</code></td><td>Thư mục cha</td><td><code>cd ..</code></td></tr>
 <tr><td>không có / ở đầu</td><td>Tương đối, tính từ thư mục hiện tại</td><td><code>src/app.js</code></td></tr>
@@ -89,14 +89,14 @@ LMS.addModule({
 `,
       example: `
 <p><strong>Bài tập đọc: đoán mỗi lệnh làm gì, lệnh nào cần cẩn thận.</strong></p>
-<pre><code>cd ~/Projects/pos
+<pre><code>cd ~/Projects/app-don-hang
 pwd
 ls -la
 mkdir backup
 cp firestore.rules backup/firestore.rules.bak
 rm -rf node_modules
 sudo npm install -g firebase-tools</code></pre>
-<p><em>Đáp án:</em> vào thư mục dự án POS; in thư mục hiện tại (để chắc chắn); liệt kê mọi file kể cả file ẩn; tạo thư mục backup; chép file rules vào backup; <strong>xóa vĩnh viễn</strong> thư mục node_modules và mọi thứ bên trong (an toàn nếu đúng thư mục, vì cài lại được, nhưng gõ nhầm đường dẫn là mất thật); cài Firebase CLI bằng <strong>quyền quản trị</strong>: không nên, xem C5.2 về cách cài Node đúng để khỏi cần sudo.</p>
+<p><em>Đáp án:</em> vào thư mục dự án app đơn hàng; in thư mục hiện tại (để chắc chắn); liệt kê mọi file kể cả file ẩn; tạo thư mục backup; chép file rules vào backup; <strong>xóa vĩnh viễn</strong> thư mục node_modules và mọi thứ bên trong (an toàn nếu đúng thư mục, vì cài lại được, nhưng gõ nhầm đường dẫn là mất thật); cài Firebase CLI bằng <strong>quyền quản trị</strong>: không nên, xem C5.2 về cách cài Node đúng để khỏi cần sudo.</p>
 `,
       mistakes: [
         "Chạy lệnh xóa, ghi mà không kiểm tra đang ở thư mục nào.",
@@ -108,7 +108,7 @@ sudo npm install -g firebase-tools</code></pre>
       quiz: [
         { q: "Shell mặc định trên macOS 10.15 trở về sau là gì?", options: ["bash", "zsh", "fish", "PowerShell"], answer: 1, explain: "Theo Apple Support." },
         { q: "rm file.txt làm gì?", options: ["Đưa vào thùng rác", "Xóa vĩnh viễn", "Đổi tên", "Ẩn file"], answer: 1, explain: "Không có hoàn tác." },
-        { q: "~/pos/src là đường dẫn gì?", options: ["Thư mục src trong thư mục pos ở thư mục nhà của bạn", "Thư mục gốc", "Một file", "Thư mục tạm"], answer: 0, explain: "~ là thư mục nhà." }
+        { q: "~/app-don-hang/src là đường dẫn gì?", options: ["Thư mục src trong thư mục app-don-hang ở thư mục nhà của bạn", "Thư mục gốc", "Một file", "Thư mục tạm"], answer: 0, explain: "~ là thư mục nhà." }
       ]
     },
 
@@ -128,7 +128,7 @@ sudo npm install -g firebase-tools</code></pre>
       prereq: ["c5-1"],
       sources: ["apple-env", "zsh-params", "brew", "npm-node", "fb-cli", "fb-emu-install", "py-venv"],
       templates: [
-        { title: "Checklist dựng máy cho dự án POS (emulator)", text: `Ngày: ____/____/______   Máy: Mac (Apple Silicon / Intel)
+        { title: "Checklist dựng máy cho dự án app đơn hàng (emulator)", text: `Ngày: ____/____/______   Máy: Mac (Apple Silicon / Intel)
 
 [ ] Homebrew:          brew --version
 [ ] nvm + Node 18+:    node -v   (≥ 18)      npm -v
@@ -137,7 +137,7 @@ sudo npm install -g firebase-tools</code></pre>
 [ ] Đăng nhập:         firebase login   →   firebase projects:list
 [ ] Git:               git --version
 [ ] Python (cho báo cáo): python3 --version
-[ ] Trong thư mục POS: firebase init emulators (chọn Firestore + Authentication)
+[ ] Trong thư mục app đơn hàng: firebase init emulators (chọn Firestore + Authentication)
 [ ] Chạy thử:          firebase emulators:start   →   mở http://localhost:4000
 [ ] App trỏ vào emulator khi chạy trên localhost (bài C0.5)
 [ ] Không có lệnh nào dùng sudo
@@ -215,7 +215,7 @@ zsh: command not found: firebase
         "Không kiểm phiên bản sau khi cài, mất thời gian gỡ lỗi sai chỗ."
       ],
       quiz: [
-        { q: "\"zsh: command not found: firebase\" ngay sau khi cài thường do đâu?", options: ["Lỗi code POS", "Thư mục chứa lệnh chưa có trong PATH hoặc cửa sổ terminal cũ", "Firebase bị sập", "Thiếu Java"], answer: 1, explain: "Shell tìm lệnh theo PATH." },
+        { q: "\"zsh: command not found: firebase\" ngay sau khi cài thường do đâu?", options: ["Lỗi code app đơn hàng", "Thư mục chứa lệnh chưa có trong PATH hoặc cửa sổ terminal cũ", "Firebase bị sập", "Thiếu Java"], answer: 1, explain: "Shell tìm lệnh theo PATH." },
         { q: "Biến đặt bằng export trong một cửa sổ terminal tồn tại tới khi nào?", options: ["Mãi mãi", "Tới khi đóng cửa sổ đó", "Một ngày", "Tới khi khởi động lại Mac"], answer: 1, explain: "Muốn giữ thì ghi vào file khởi động của shell." },
         { q: "npm khuyến nghị cài Node.js thế nào?", options: ["Bộ cài .pkg rồi dùng sudo", "Qua trình quản lý phiên bản như nvm", "Tải từ blog", "Không cần Node"], answer: 1, explain: "Tránh lỗi quyền khi cài gói toàn máy." },
         { q: "Kích hoạt môi trường ảo Python làm gì với PATH?", options: ["Xóa PATH", "Thêm thư mục của venv lên đầu PATH", "Không đổi gì", "Thêm vào cuối PATH"], answer: 1, explain: "Theo tài liệu venv." }

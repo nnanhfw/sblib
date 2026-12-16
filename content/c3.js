@@ -67,7 +67,7 @@ d.toISOString().slice(0, 10);       // "2026-11-29"  ← SAI NGÀY nếu dùng l
 <p>Số thập phân phần lớn không biểu diễn chính xác được trong máy, nên cộng nhiều lần có thể lệch; làm tròn trước khi cộng cũng không cứu được. Cần chính xác cho kế toán thì Python có module <code>decimal</code> [[py-float]]. Thấy code tính tiền có phép chia, phần trăm, <code>parseFloat</code>, <code>toFixed</code> ở nhiều bước: đọc kỹ thứ tự làm tròn.</p>
 
 <h3>Bất đồng bộ</h3>
-<p>Quên <code>await</code> nghĩa là dùng một Promise như thể đó là dữ liệu; và <code>fetch</code> vẫn \"thành công\" khi server trả lỗi 404/500 nếu không kiểm <code>response.ok</code> [[mdn-promises]]. Trong POS, hậu quả là thông báo \"Đã lưu\" khi chưa lưu, hoặc màn hình vẽ lại trước khi dữ liệu mới về.</p>
+<p>Quên <code>await</code> nghĩa là dùng một Promise như thể đó là dữ liệu; và <code>fetch</code> vẫn \"thành công\" khi server trả lỗi 404/500 nếu không kiểm <code>response.ok</code> [[mdn-promises]]. Trong app đơn hàng, hậu quả là thông báo \"Đã lưu\" khi chưa lưu, hoặc màn hình vẽ lại trước khi dữ liệu mới về.</p>
 
 <div class="practice">
 <h4>Bảng mẫu lỗi để soi khi đọc code</h4>
@@ -142,7 +142,7 @@ d.toISOString().slice(0, 10);       // "2026-11-29"  ← SAI NGÀY nếu dùng l
       level: "Essential",
       prereq: ["c2-3", "c2-6", "b7-2"],
       sources: ["owasp-xss", "owasp-sqli", "owasp-authz", "owasp-secrets"],
-      problem: "B7 dạy bảo mật ở mức hệ thống. Bài này dạy nhận ra lỗ hổng bằng mắt khi đọc từng dòng code do AI viết. Năm mẫu dưới đây chiếm phần lớn lỗ hổng trong các app nhỏ như POS, và mỗi mẫu có dấu hiệu nhận biết rõ ràng.",
+      problem: "B7 dạy bảo mật ở mức hệ thống. Bài này dạy nhận ra lỗ hổng bằng mắt khi đọc từng dòng code do AI viết. Năm mẫu dưới đây chiếm phần lớn lỗ hổng trong các app nhỏ như app đơn hàng, và mỗi mẫu có dấu hiệu nhận biết rõ ràng.",
       concepts: [
         { term: "Untrusted data", vi: "Dữ liệu không tin cậy", def: "Bất kỳ dữ liệu nào người dùng hoặc hệ thống ngoài kiểm soát được: ô nhập, URL, file, dữ liệu đã lưu từ người dùng." },
         { term: "Sink", vi: "Điểm tiêu thụ nguy hiểm", def: "Chỗ dữ liệu được chèn vào và có thể bị hiểu thành code: innerHTML, câu SQL, lệnh shell." },
@@ -291,10 +291,10 @@ Nhật ký: triệu chứng – nguyên nhân gốc – cách sửa – cách ph
 <p>Đọc diff giống <strong>kiểm hàng nhập kho theo phiếu</strong>: không mở từng thùng ngẫu nhiên, mà đối chiếu phiếu (yêu cầu) với hàng thực nhận (diff): có thừa hàng lạ không, hàng giá trị cao (vùng nhạy cảm) kiểm kỹ từng món, rồi mới ký nhận (merge).</p>
 
 <h3>Đọc ký hiệu diff</h3>
-<pre><code>diff --git a/src/pos.js b/src/pos.js
+<pre><code>diff --git a/src/orders.js b/src/orders.js
 index 3b18e51..a9c4f2e 100644
---- a/src/pos.js
-+++ b/src/pos.js
+--- a/src/orders.js
++++ b/src/orders.js
 @@ -140,7 +140,9 @@ function calcTotal(lines) {
    let total = 0;
 -  for (let i = 0; i &lt; lines.length - 1; i++) {
@@ -342,8 +342,8 @@ index 3b18e51..a9c4f2e 100644
 `,
       example: `
 <p><strong>Bài tập đọc: AI được yêu cầu \"sửa lỗi tổng tiền bỏ sót dòng cuối\". Diff có vấn đề gì?</strong></p>
-<pre><code>--- a/src/pos.js
-+++ b/src/pos.js
+<pre><code>--- a/src/orders.js
++++ b/src/orders.js
 @@ -140,9 +140,8 @@ function calcTotal(lines) {
    let total = 0;
 -  for (let i = 0; i &lt; lines.length - 1; i++) {

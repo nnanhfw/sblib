@@ -72,7 +72,7 @@ LMS.addModule({
 </div>
 `,
       example: `
-<p><strong>Vì sao POS dạng HTML + Firestore \"scale\" khá dễ:</strong></p>
+<p><strong>Vì sao app đơn hàng dạng HTML + Firestore \"scale\" khá dễ:</strong></p>
 <ul>
   <li>File HTML là tĩnh: phục vụ được từ CDN, không giữ trạng thái người dùng.</li>
   <li>Trạng thái (đơn, tồn, công nợ) nằm ở Firestore, dịch vụ được quản lý.</li>

@@ -194,7 +194,7 @@ print(f"Kết quả: {ket_qua}")</code></pre>
       "b = a không tạo bản sao: a và b là hai nhãn trên cùng một list. Sửa qua b thì nhìn qua a cũng thấy thay đổi.",
       "list và dict sửa tại chỗ được (mutable); int, str, tuple thì không (immutable). Bẫy nhãn dán chỉ xảy ra với loại mutable."
     ],
-    problem: "Dữ liệu bán hàng không bao giờ là một con số rời: một đơn hàng có mã, khách, nhiều dòng hàng; một tài liệu Firestore trong POS là một nhóm trường có tên. Code xử lý chúng bằng list và dict, lồng nhau nhiều tầng. Nếu không đọc được don[\"hang\"][1][\"sl\"] thì gần như không đọc được code nghiệp vụ nào. Thêm một cái bẫy: có những đoạn code sửa một biến mà dữ liệu ở chỗ khác cũng đổi theo.",
+    problem: "Dữ liệu bán hàng không bao giờ là một con số rời: một đơn hàng có mã, khách, nhiều dòng hàng; một tài liệu Firestore trong app đơn hàng là một nhóm trường có tên. Code xử lý chúng bằng list và dict, lồng nhau nhiều tầng. Nếu không đọc được don[\"hang\"][1][\"sl\"] thì gần như không đọc được code nghiệp vụ nào. Thêm một cái bẫy: có những đoạn code sửa một biến mà dữ liệu ở chỗ khác cũng đổi theo.",
     concepts: [
       { term: "list", vi: "Danh sách", def: "Dãy giá trị có thứ tự, viết trong ngoặc vuông [ ], sửa được." },
       { term: "Index", vi: "Chỉ số", def: "Vị trí của phần tử trong list, bắt đầu từ 0. Chỉ số âm đếm từ cuối." },

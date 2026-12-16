@@ -118,7 +118,7 @@ ORDER BY customer_code, tx_date, id;</code></pre>
       level: "Essential",
       prereq: ["b1-1", "b1-2"],
       sources: ["mdn-learn", "mdn-jsguide"],
-      problem: "POS của bạn là HTML + JavaScript; Apps Script xuất hóa đơn là JavaScript; Code node trong n8n cũng là JavaScript. Đây là ngôn ngữ bạn đang dùng hằng ngày qua AI, nhưng nếu không tự đọc được thì không tự gỡ lỗi được.",
+      problem: "App đơn hàng của bạn là HTML + JavaScript; Apps Script xuất hóa đơn là JavaScript; Code node trong n8n cũng là JavaScript. Đây là ngôn ngữ bạn đang dùng hằng ngày qua AI, nhưng nếu không tự đọc được thì không tự gỡ lỗi được.",
       concepts: [
         { term: "HTML", vi: "Ngôn ngữ đánh dấu", def: "Mô tả cấu trúc và nội dung trang: tiêu đề, bảng, form, nút." },
         { term: "CSS", vi: "Bảng định kiểu", def: "Mô tả cách trình bày: màu, cỡ chữ, bố cục." },
@@ -357,7 +357,7 @@ bao_cao.to_excel("output/bao_cao_nhom_hang_2026-11.xlsx", index=False)</code></p
       level: "Practical",
       prereq: ["b1-5", "b7-1"],
       sources: ["fs-rules", "fb-emu"],
-      problem: "POS đang chạy trên Firebase và chưa có môi trường thử: mỗi lần thử là ghi vào dữ liệu thật. Đây là công cụ bạn dùng nhiều nhất, nên cần biết rõ hai thứ: rules bảo vệ cái gì và không bảo vệ cái gì, và cách thử an toàn trên máy.",
+      problem: "App đơn hàng đang chạy trên Firebase và chưa có môi trường thử: mỗi lần thử là ghi vào dữ liệu thật. Đây là công cụ bạn dùng nhiều nhất, nên cần biết rõ hai thứ: rules bảo vệ cái gì và không bảo vệ cái gì, và cách thử an toàn trên máy.",
       concepts: [
         { term: "BaaS", vi: "Backend dạng dịch vụ", def: "Dịch vụ cung cấp sẵn đăng nhập, database, lưu file, không phải tự viết server." },
         { term: "Security Rules", vi: "Quy tắc bảo mật", def: "Luật quyết định request nào từ client được đọc, ghi dữ liệu nào." },
@@ -388,7 +388,7 @@ bao_cao.to_excel("output/bao_cao_nhom_hang_2026-11.xlsx", index=False)</code></p
 <tr><td>L2</td><td>Viết rules theo vai trò (B7.1), chặn xóa chứng từ (B4.5), cấp số bằng transaction (B3.3, B7.4); chạy emulator và thử rules.</td></tr>
 <tr><td>L3</td><td>Tách dự án thử và dự án thật; test rules tự động; backup theo lịch (B4.4); cảnh báo ngân sách (B6.5); quy trình phát hành rules có duyệt.</td></tr>
 </tbody></table></div>
-<h4>Gắn với POS</h4>
+<h4>Gắn với app đơn hàng</h4>
 <p>Mục \"có staging\" trong cổng an toàn: bước rẻ nhất là chạy emulator cho Firestore + Auth trên máy, trỏ app vào emulator khi phát triển. Bước tiếp theo là một dự án Firebase riêng cho thử nghiệm.</p>
 </div>
 `,
@@ -625,7 +625,7 @@ else:
 <thead><tr><th>Loại việc</th><th>Bắt đầu với</th><th>Đổi khi</th><th>Đổi sang</th></tr></thead>
 <tbody>
 <tr><td>Bảng tính dùng chung, tự động hóa nhỏ quanh Google</td><td>Sheets + Apps Script</td><td>Chạm 6 phút thường xuyên; nhiều người ghi cùng lúc; cần phân quyền theo dòng</td><td>Database + app (Firebase/Supabase)</td></tr>
-<tr><td>App nghiệp vụ nhiều người dùng (POS, kho, công nợ)</td><td>Firebase hoặc Supabase</td><td>Logic phức tạp phía server; tích hợp nhiều hệ thống</td><td>Thêm backend/Functions</td></tr>
+<tr><td>App nghiệp vụ nhiều người dùng (app đơn hàng, kho, công nợ)</td><td>Firebase hoặc Supabase</td><td>Logic phức tạp phía server; tích hợp nhiều hệ thống</td><td>Thêm backend/Functions</td></tr>
 <tr><td>Nối nhiều dịch vụ, lên lịch, thông báo</td><td>n8n Cloud hoặc tự host</td><td>Luồng thành nghiệp vụ cốt lõi, cần kiểm thử chặt</td><td>Code backend có test</td></tr>
 <tr><td>Làm sạch, gộp, phân tích dữ liệu</td><td>Python + pandas</td><td>Chạy định kỳ cho nhiều người</td><td>Lên lịch chạy + database</td></tr>
 <tr><td>Báo cáo, dashboard</td><td>SQL + công cụ báo cáo</td><td>Dữ liệu từ nhiều nguồn lớn dần</td><td>Kho dữ liệu riêng cho báo cáo</td></tr>
@@ -635,8 +635,8 @@ else:
 <h4>Lộ trình gợi ý cho mục tiêu AI product / automation</h4>
 <ol>
   <li><strong>SQL L2:</strong> lợi thế sẵn có; báo cáo cho doanh nghiệp gia đình.</li>
-  <li><strong>JavaScript L2:</strong> tự đọc và sửa POS, Apps Script.</li>
-  <li><strong>Firebase L2:</strong> rules, transaction, emulator, hoàn thành cổng an toàn của POS.</li>
+  <li><strong>JavaScript L2:</strong> tự đọc và sửa app đơn hàng, Apps Script.</li>
+  <li><strong>Firebase L2:</strong> rules, transaction, emulator, hoàn thành cổng an toàn của app đơn hàng.</li>
   <li><strong>n8n L2:</strong> luồng marketing duyệt → lên lịch.</li>
   <li><strong>AI API L2:</strong> trích xuất có schema + người duyệt.</li>
   <li><strong>Python L2:</strong> báo cáo, đối soát tự động.</li>

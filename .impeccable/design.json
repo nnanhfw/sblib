@@ -1,0 +1,824 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T17:37:56.732535+00:00",
+  "title": "Design System: sblib",
+  "extensions": {
+    "colorMeta": {
+      "paper": {
+        "role": "neutral",
+        "displayName": "Notebook Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "grid": {
+        "role": "neutral",
+        "displayName": "Grid Line",
+        "canonical": "#edf1fa",
+        "tonalRamp": [
+          "#192133",
+          "#1d3468",
+          "#294a94",
+          "#3560c0",
+          "#5b80d2",
+          "#87a2de",
+          "#b7c7eb",
+          "#eef1f7"
+        ]
+      },
+      "margin-rule": {
+        "role": "neutral",
+        "displayName": "Margin Rule",
+        "canonical": "#f6caca",
+        "tonalRamp": [
+          "#371616",
+          "#711313",
+          "#a11b1b",
+          "#d12424",
+          "#e14c4c",
+          "#e97c7c",
+          "#f2b1b1",
+          "#f8eded"
+        ]
+      },
+      "cover": {
+        "role": "neutral",
+        "displayName": "Cover Blue",
+        "canonical": "#d9ecff",
+        "tonalRamp": [
+          "#0f263d",
+          "#004285",
+          "#005ebd",
+          "#007af5",
+          "#2e96ff",
+          "#66b2ff",
+          "#a3d1ff",
+          "#ebf2fa"
+        ]
+      },
+      "cover-line": {
+        "role": "neutral",
+        "displayName": "Cover Edge",
+        "canonical": "#c3dcf7",
+        "tonalRamp": [
+          "#0f263d",
+          "#004285",
+          "#005ebd",
+          "#007af5",
+          "#2e96ff",
+          "#66b2ff",
+          "#a3d1ff",
+          "#ebf2fa"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Sheet",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink",
+        "canonical": "#1d2a4d",
+        "tonalRamp": [
+          "#1c2131",
+          "#243560",
+          "#344b89",
+          "#4361b2",
+          "#6781c6",
+          "#90a3d5",
+          "#bcc8e6",
+          "#eff1f6"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Pencil Grey",
+        "canonical": "#56627f",
+        "tonalRamp": [
+          "#22242b",
+          "#363d4f",
+          "#4c5771",
+          "#637192",
+          "#828eab",
+          "#a4acc1",
+          "#c8cdda",
+          "#f1f2f4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Ruled Line",
+        "canonical": "#dce4f2",
+        "tonalRamp": [
+          "#1c2331",
+          "#243a61",
+          "#33538a",
+          "#426bb2",
+          "#6789c6",
+          "#8fa9d6",
+          "#bccbe6",
+          "#eff1f6"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#c3cfe4",
+        "tonalRamp": [
+          "#1c2331",
+          "#243a61",
+          "#33538a",
+          "#426bb2",
+          "#6789c6",
+          "#8fa9d6",
+          "#bccbe6",
+          "#eff1f6"
+        ]
+      },
+      "blue": {
+        "role": "primary",
+        "displayName": "Learner Blue",
+        "canonical": "#2f80ed",
+        "tonalRamp": [
+          "#13233a",
+          "#0b3a7a",
+          "#0f53ae",
+          "#136be1",
+          "#3f89ee",
+          "#72a9f3",
+          "#abcbf8",
+          "#ecf1f9"
+        ]
+      },
+      "blue-ink": {
+        "role": "primary",
+        "displayName": "Blue Ink",
+        "canonical": "#1b62c4",
+        "tonalRamp": [
+          "#152338",
+          "#103a75",
+          "#1753a6",
+          "#1e6cd7",
+          "#478ae6",
+          "#79a9ec",
+          "#aeccf4",
+          "#ecf1f8"
+        ]
+      },
+      "blue-btn": {
+        "role": "primary",
+        "displayName": "Button Blue",
+        "canonical": "#1e6bd6",
+        "tonalRamp": [
+          "#152338",
+          "#103a74",
+          "#1753a5",
+          "#1e6bd7",
+          "#488ae5",
+          "#79a9ec",
+          "#aecbf4",
+          "#ecf1f8"
+        ]
+      },
+      "blue-btn-ink": {
+        "role": "primary",
+        "displayName": "Button Text",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "blue-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash",
+        "canonical": "#e6f1ff",
+        "tonalRamp": [
+          "#0f233d",
+          "#003a85",
+          "#0053bd",
+          "#006cf5",
+          "#2e8aff",
+          "#66a9ff",
+          "#a3ccff",
+          "#ebf1fa"
+        ]
+      },
+      "red-pen": {
+        "role": "secondary",
+        "displayName": "Teacher's Red Pen",
+        "canonical": "#d42f32",
+        "tonalRamp": [
+          "#351718",
+          "#6e1718",
+          "#9c2023",
+          "#cb2a2d",
+          "#db5254",
+          "#e58082",
+          "#efb3b4",
+          "#f7eded"
+        ]
+      },
+      "red-soft": {
+        "role": "secondary",
+        "displayName": "Red Wash",
+        "canonical": "#fff0f0",
+        "tonalRamp": [
+          "#3d0f0f",
+          "#850000",
+          "#bd0000",
+          "#f50000",
+          "#ff2e2e",
+          "#ff6666",
+          "#ffa3a3",
+          "#faebeb"
+        ]
+      },
+      "red-line": {
+        "role": "secondary",
+        "displayName": "Red Rule",
+        "canonical": "#f3b9ba",
+        "tonalRamp": [
+          "#361617",
+          "#711315",
+          "#a11c1e",
+          "#d12427",
+          "#e04d4f",
+          "#e97c7e",
+          "#f2b1b2",
+          "#f8eded"
+        ]
+      },
+      "amber": {
+        "role": "tertiary",
+        "displayName": "Pencil Amber",
+        "canonical": "#9a5b00",
+        "tonalRamp": [
+          "#3d2a0f",
+          "#854e00",
+          "#bd7000",
+          "#f59100",
+          "#ffa92e",
+          "#ffc066",
+          "#ffd9a3",
+          "#faf4eb"
+        ]
+      },
+      "amber-soft": {
+        "role": "tertiary",
+        "displayName": "Amber Wash",
+        "canonical": "#fff3dc",
+        "tonalRamp": [
+          "#3d2a0f",
+          "#854e00",
+          "#bd7000",
+          "#f59100",
+          "#ffa92e",
+          "#ffc066",
+          "#ffd9a3",
+          "#faf4eb"
+        ]
+      },
+      "practice": {
+        "role": "neutral",
+        "displayName": "Practice Tint",
+        "canonical": "#f4f6fb",
+        "tonalRamp": [
+          "#1c2231",
+          "#233561",
+          "#324b8a",
+          "#4162b4",
+          "#6682c7",
+          "#8fa3d6",
+          "#bcc8e7",
+          "#eff1f6"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Notebook Paper (night)",
+        "canonical": "#0f1830",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "night-grid": {
+        "role": "neutral",
+        "displayName": "Grid Line (night)",
+        "canonical": "#172240",
+        "tonalRamp": [
+          "#192133",
+          "#1d3468",
+          "#294a94",
+          "#3560c0",
+          "#5b80d2",
+          "#87a2de",
+          "#b7c7eb",
+          "#eef1f7"
+        ]
+      },
+      "night-margin-rule": {
+        "role": "neutral",
+        "displayName": "Margin Rule (night)",
+        "canonical": "#3d2536",
+        "tonalRamp": [
+          "#371616",
+          "#711313",
+          "#a11b1b",
+          "#d12424",
+          "#e14c4c",
+          "#e97c7c",
+          "#f2b1b1",
+          "#f8eded"
+        ]
+      },
+      "night-cover": {
+        "role": "neutral",
+        "displayName": "Cover Blue (night)",
+        "canonical": "#142243",
+        "tonalRamp": [
+          "#0f263d",
+          "#004285",
+          "#005ebd",
+          "#007af5",
+          "#2e96ff",
+          "#66b2ff",
+          "#a3d1ff",
+          "#ebf2fa"
+        ]
+      },
+      "night-surface": {
+        "role": "neutral",
+        "displayName": "Sheet (night)",
+        "canonical": "#15213f",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Navy Ink (night)",
+        "canonical": "#e6ecfa",
+        "tonalRamp": [
+          "#1c2131",
+          "#243560",
+          "#344b89",
+          "#4361b2",
+          "#6781c6",
+          "#90a3d5",
+          "#bcc8e6",
+          "#eff1f6"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Pencil Grey (night)",
+        "canonical": "#a2aecb",
+        "tonalRamp": [
+          "#22242b",
+          "#363d4f",
+          "#4c5771",
+          "#637192",
+          "#828eab",
+          "#a4acc1",
+          "#c8cdda",
+          "#f1f2f4"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Ruled Line (night)",
+        "canonical": "#26365c",
+        "tonalRamp": [
+          "#1c2331",
+          "#243a61",
+          "#33538a",
+          "#426bb2",
+          "#6789c6",
+          "#8fa9d6",
+          "#bccbe6",
+          "#eff1f6"
+        ]
+      },
+      "night-blue": {
+        "role": "primary",
+        "displayName": "Learner Blue (night)",
+        "canonical": "#6aaeff",
+        "tonalRamp": [
+          "#13233a",
+          "#0b3a7a",
+          "#0f53ae",
+          "#136be1",
+          "#3f89ee",
+          "#72a9f3",
+          "#abcbf8",
+          "#ecf1f9"
+        ]
+      },
+      "night-blue-ink": {
+        "role": "primary",
+        "displayName": "Blue Ink (night)",
+        "canonical": "#92c3ff",
+        "tonalRamp": [
+          "#152338",
+          "#103a75",
+          "#1753a6",
+          "#1e6cd7",
+          "#478ae6",
+          "#79a9ec",
+          "#aeccf4",
+          "#ecf1f8"
+        ]
+      },
+      "night-blue-btn-ink": {
+        "role": "primary",
+        "displayName": "Button Text (night)",
+        "canonical": "#0b1430",
+        "tonalRamp": [
+          "#262626",
+          "#424242",
+          "#5e5e5e",
+          "#7a7a7a",
+          "#969696",
+          "#b2b2b2",
+          "#d1d1d1",
+          "#f2f2f2"
+        ]
+      },
+      "night-blue-soft": {
+        "role": "primary",
+        "displayName": "Blue Wash (night)",
+        "canonical": "#1a2c52",
+        "tonalRamp": [
+          "#0f233d",
+          "#003a85",
+          "#0053bd",
+          "#006cf5",
+          "#2e8aff",
+          "#66a9ff",
+          "#a3ccff",
+          "#ebf1fa"
+        ]
+      },
+      "night-red-pen": {
+        "role": "secondary",
+        "displayName": "Teacher's Red Pen (night)",
+        "canonical": "#ff7d7f",
+        "tonalRamp": [
+          "#351718",
+          "#6e1718",
+          "#9c2023",
+          "#cb2a2d",
+          "#db5254",
+          "#e58082",
+          "#efb3b4",
+          "#f7eded"
+        ]
+      },
+      "night-red-soft": {
+        "role": "secondary",
+        "displayName": "Red Wash (night)",
+        "canonical": "#33192a",
+        "tonalRamp": [
+          "#3d0f0f",
+          "#850000",
+          "#bd0000",
+          "#f50000",
+          "#ff2e2e",
+          "#ff6666",
+          "#ffa3a3",
+          "#faebeb"
+        ]
+      },
+      "night-red-line": {
+        "role": "secondary",
+        "displayName": "Red Rule (night)",
+        "canonical": "#6b2e3e",
+        "tonalRamp": [
+          "#361617",
+          "#711315",
+          "#a11c1e",
+          "#d12427",
+          "#e04d4f",
+          "#e97c7e",
+          "#f2b1b2",
+          "#f8eded"
+        ]
+      },
+      "night-amber": {
+        "role": "tertiary",
+        "displayName": "Pencil Amber (night)",
+        "canonical": "#f2b35b",
+        "tonalRamp": [
+          "#3d2a0f",
+          "#854e00",
+          "#bd7000",
+          "#f59100",
+          "#ffa92e",
+          "#ffc066",
+          "#ffd9a3",
+          "#faf4eb"
+        ]
+      },
+      "night-practice": {
+        "role": "neutral",
+        "displayName": "Practice Tint (night)",
+        "canonical": "#18264a",
+        "tonalRamp": [
+          "#1c2231",
+          "#233561",
+          "#324b8a",
+          "#4162b4",
+          "#6682c7",
+          "#8fa3d6",
+          "#bcc8e7",
+          "#eff1f6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page and lesson titles."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Panel titles."
+      },
+      "section": {
+        "displayName": "Section",
+        "purpose": "Lesson block headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Exercise, quiz and sub-panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, captions, nav counts, stop labels."
+      },
+      "mono": {
+        "displayName": "Mono figures",
+        "purpose": "Lesson codes, points, counts, code."
+      },
+      "red-pen": {
+        "displayName": "Red-pen hand",
+        "purpose": "Only inside red-pen marks and point toasts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 1px 2px rgba(29,42,77,.06)",
+        "purpose": "Cover label and current nav item."
+      },
+      {
+        "name": "panel-float",
+        "value": "0 18px 40px -28px rgba(29,42,77,.35)",
+        "purpose": "Journey side panels."
+      },
+      {
+        "name": "toast-float",
+        "value": "0 14px 30px -16px rgba(29,42,77,.45)",
+        "purpose": "Point toasts."
+      },
+      {
+        "name": "current-halo",
+        "value": "0 0 0 8px color-mix(in srgb, var(--blue) 14%, transparent)",
+        "purpose": "Current path stop."
+      },
+      {
+        "name": "selected-halo",
+        "value": "0 0 0 5px color-mix(in srgb, var(--blue) 18%, transparent)",
+        "purpose": "Selected non-current stop."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "House ease for all transitions and draws."
+      },
+      {
+        "name": "ink-draw",
+        "value": "stroke-dashoffset 160 to 0, 1.1s, .35s delay",
+        "purpose": "Red-pen mark drawing on completion."
+      },
+      {
+        "name": "ink-text",
+        "value": "opacity 0 to 1, .5s, 1.1s delay",
+        "purpose": "Red-pen words after the stroke."
+      },
+      {
+        "name": "toast-in",
+        "value": ".45s rise 12px with .98 scale",
+        "purpose": "Point toast entrance."
+      },
+      {
+        "name": "stop-hover",
+        "value": "scale 1.06, .25s",
+        "purpose": "Path stop hover."
+      },
+      {
+        "name": "progress",
+        "value": "width .8s",
+        "purpose": "Level bar fill."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition off; marks shown drawn",
+        "purpose": "prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "1180px"
+      },
+      {
+        "name": "mobile",
+        "value": "860px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one blue action per view, such as Bắt đầu.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Bắt đầu</button>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 16px;font:500 .94rem var(--font);cursor:pointer;transition:border-color .15s,transform .15s var(--ease)} .ds-btn:hover{border-color:var(--blue)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px} .ds-btn-primary{background:var(--blue-btn);border-color:var(--blue-btn);color:var(--blue-btn-ink);font-weight:600} .ds-btn-primary:hover{filter:brightness(1.06)}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Secondary actions on a white sheet.",
+      "html": "<button class=\"ds-btn\">Xem cả chặng</button>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 16px;font:500 .94rem var(--font);cursor:pointer;transition:border-color .15s,transform .15s var(--ease)} .ds-btn:hover{border-color:var(--blue)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "Pills",
+      "kind": "chip",
+      "refersTo": "pill",
+      "description": "Neutral, blue and red-pen status pills.",
+      "html": "<span class=\"ds-pill\">12 phút</span> <span class=\"ds-pill ds-blue\">Đang học</span> <span class=\"ds-pill ds-red\">Đã học</span>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:2px 10px;font-size:.8rem;color:var(--muted)} .ds-blue{border-color:transparent;background:var(--blue-soft);color:var(--blue-ink);font-weight:500} .ds-red{border-color:transparent;background:var(--red-soft);color:var(--red);font-weight:500}"
+    },
+    {
+      "name": "Stat Chip",
+      "kind": "chip",
+      "refersTo": "stat-chip",
+      "description": "Header stat: Mono figure with a Lexend caption.",
+      "html": "<span class=\"ds-stat\"><b>340</b>điểm · cấp 2</span>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-stat{background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:6px 12px;font-size:.86rem;color:var(--muted)} .ds-stat b{color:var(--blue-ink);font:600 1.05rem var(--mono);margin-right:4px;letter-spacing:-.02em}"
+    },
+    {
+      "name": "Cover Nav",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Sidebar navigation on the light-blue cover.",
+      "html": "<nav class=\"ds-side\"><a href=\"#\" aria-current=\"page\">Hành trình</a><a href=\"#\">Lộ trình</a><a href=\"#\">Cheatsheet</a></nav>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-side{background:var(--cover);padding:18px;display:flex;flex-direction:column;gap:2px;width:240px} .ds-side a{padding:9px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem} .ds-side a:hover{background:rgba(255,255,255,.55)} .ds-side a[aria-current=page]{background:var(--surface);color:var(--blue-ink);font-weight:600;box-shadow:0 1px 2px rgba(29,42,77,.06)} :focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "Scenario Card",
+      "kind": "card",
+      "refersTo": "scenario",
+      "description": "Real-work scenario opening a lesson, marked in red pen.",
+      "html": "<div class=\"ds-scen\"><b>Tình huống</b>Chị chủ cửa hàng hỏi vì sao báo cáo công nợ lệch 2 triệu so với sổ.</div>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-scen{background:var(--red-soft);border:1px solid var(--red-line);border-radius:12px;padding:12px 14px;font-size:.93rem;line-height:1.55;max-width:380px} .ds-scen b{display:block;font-size:.8rem;font-weight:600;color:var(--red);margin-bottom:3px}"
+    },
+    {
+      "name": "Path Stops",
+      "kind": "custom",
+      "refersTo": "path-stop",
+      "description": "Signature path: upcoming dashed, done solid with a red tick, current enlarged in blue.",
+      "html": "<div class=\"ds-path\"><span class=\"ds-node ds-done\">B1<svg viewBox=\"0 0 36 32\"><path d=\"M4 17c3 2 6 6 9 10 4-9 10-18 20-24\"/></svg></span><span class=\"ds-node ds-now\">B2</span><span class=\"ds-node\">B3</span><span class=\"ds-node ds-gate\" aria-label=\"Cửa ải\"></span></div>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-path{display:flex;align-items:center;gap:22px;padding:20px;background:var(--paper) linear-gradient(var(--grid) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/28px 28px} .ds-node{position:relative;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px dashed var(--line-strong);color:var(--muted);font:600 .78rem var(--mono)} .ds-done{border-style:solid;color:var(--blue-ink)} .ds-done svg{position:absolute;right:-14px;top:-12px;width:32px;transform:rotate(-9deg);stroke:var(--red);fill:none;stroke-width:2.4;stroke-linecap:round} .ds-now{width:82px;height:82px;border:3px solid var(--blue);background:var(--blue-soft);color:var(--blue-ink);font-size:.92rem;box-shadow:0 0 0 8px rgba(47,128,237,.14)} .ds-gate{border-radius:18px;border-color:var(--red);color:var(--red);font-size:0} .ds-gate::after{content:'';width:18px;height:18px;border:2px solid var(--red);border-radius:4px}"
+    },
+    {
+      "name": "Quiz Options",
+      "kind": "custom",
+      "refersTo": "exercise-card",
+      "description": "Exercise card: correct graded in red pen, wrong crossed out in grey.",
+      "html": "<div class=\"ds-ex\"><button class=\"ds-opt ds-ok\">git diff</button><button class=\"ds-opt ds-no\">git log</button><button class=\"ds-opt\">git status</button></div>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-ex{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:6px;max-width:360px} .ds-opt{text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:8px 12px;font:.92rem var(--font);color:var(--ink);cursor:pointer} .ds-opt:hover{border-color:var(--blue)} .ds-ok{background:var(--red-soft);border-color:var(--red)} .ds-no{background:#f4f6fb;border-color:var(--line-strong);color:var(--muted);text-decoration:line-through} :focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "Real-work Task",
+      "kind": "card",
+      "refersTo": "real-task",
+      "description": "Evidence card: red dashes until real work is submitted.",
+      "html": "<form class=\"ds-real\"><b>Việc thật · +120</b><label>Bạn đã làm gì?<textarea></textarea></label><button class=\"ds-btn ds-btn-primary\" type=\"button\">Ghi bằng chứng</button></form>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:11px;padding:9px 16px;font:500 .94rem var(--font);cursor:pointer;transition:border-color .15s,transform .15s var(--ease)} .ds-btn:hover{border-color:var(--blue)} .ds-btn:active{transform:translateY(1px)} .ds-btn:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px} .ds-btn-primary{background:var(--blue-btn);border-color:var(--blue-btn);color:var(--blue-btn-ink);font-weight:600;align-self:flex-start} .ds-real{background:var(--surface);border:1.5px dashed var(--red);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;max-width:380px} .ds-real b{font-weight:600} .ds-real label{display:flex;flex-direction:column;gap:5px;font-size:.86rem;font-weight:500} .ds-real textarea{font:inherit;font-size:.92rem;border:1px solid var(--line-strong);border-radius:10px;padding:9px 11px;background:var(--paper);color:var(--ink);min-height:80px} .ds-real textarea:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}"
+    },
+    {
+      "name": "Point Toast",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Point award written in the red-pen hand.",
+      "html": "<div class=\"ds-toast\"><b>+80</b>Hoàn thành bài B2</div>",
+      "css": ":host{--paper:#fff;--grid:#edf1fa;--surface:#fff;--ink:#1d2a4d;--muted:#56627f;--line:#dce4f2;--line-strong:#c3cfe4;--blue:#2f80ed;--blue-ink:#1b62c4;--blue-btn:#1e6bd6;--blue-btn-ink:#fff;--blue-soft:#e6f1ff;--red:#d42f32;--red-soft:#fff0f0;--red-line:#f3b9ba;--cover:#d9ecff;--font:Lexend,'Segoe UI',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;--hand:Mali,'Comic Sans MS',cursive;--ease:cubic-bezier(.16,1,.3,1);font:400 16px/1.65 var(--font);color:var(--ink)} .ds-toast{display:inline-flex;gap:10px;align-items:baseline;background:var(--surface);border:1px solid var(--red-line);border-radius:12px;padding:9px 14px;box-shadow:0 14px 30px -16px rgba(29,42,77,.45);font-size:.9rem} .ds-toast b{font:700 1.05rem var(--hand);color:var(--red)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Vở ô li",
+    "overview": "sblib is a modern exercise notebook. The page is white grid paper with a single faint 28px grid and a pale red margin rule; the sidebar is the notebook's light-blue cover, carrying a white name label, the navigation and the week's streak. The learner walks a pencilled path across the paper, one stop per lesson, and the teacher's red pen grades the stops they have finished. Blue is the learner's own hand: the current lesson, the next action, the progress bar. Red belongs to the teacher alone.\n\nThe mood is calm, bright and encouraging: a school notebook made lighter and more modern, never childish. It rejects the category's cartoon mascots and green-button gamification, and it replaces sblib's earlier dark-teal documentation-library look outright. Dark mode is the same notebook at night: deep navy paper, the grid barely visible, blue and red brightened so they still read as pen.",
+    "keyCharacteristics": [
+      "White grid paper (28px cells) with a red margin rule as the page ground; panels and cards sit on it as plain white sheets.",
+      "Light-blue cover sidebar with dark navy ink.",
+      "Blue for action and \"where you are now\"; red pen only for grades, ticks, checkpoints and real-work scenarios.",
+      "One text face (Lexend), one number face (JetBrains Mono), one hand (Mali) used only for the red pen.",
+      "Light and dark are both first-class; reduced motion turns drawn marks into finished marks."
+    ],
+    "rules": [
+      {
+        "name": "The Red Pen Rule",
+        "body": "Red is the teacher's pen and nothing else: grades, ticks, checkpoints, scenarios, earned seals. Never use red for an action button, a navigation state or decoration; a wrong answer is crossed out in grey, not marked red.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Hands Rule",
+        "body": "Blue is what the learner is doing now; red is what has been checked. A single element never carries both meanings at once.",
+        "section": "colors"
+      },
+      {
+        "name": "The Same Notebook at Night Rule",
+        "body": "Every token has a night value; dark mode changes paper and brightness, never roles.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Voice Rule",
+        "body": "Lexend says everything in words; JetBrains Mono only says codes and numbers; Mali only appears as the red pen. A heading in Mono or a label in Mali is wrong.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper Not Plastic Rule",
+        "body": "Shadows are soft, navy-tinted and blurred; never hard offset shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep the page ground white paper (#ffffff) with the 28px Grid Line (#edf1fa) grid and the single Margin Rule (#f6caca) at 52px.",
+      "**Do** use Button Blue (#1e6bd6) for the one primary action per view and Learner Blue (#2f80ed) for the current position.",
+      "**Do** reserve Red Pen (#d42f32) for grades, ticks, checkpoints, correct answers and scenarios.",
+      "**Do** set codes, points and counts in JetBrains Mono with tabular figures.",
+      "**Do** use dashed borders for not-yet and solid borders for done.",
+      "**Do** define a night value for every new token and test both themes.",
+      "**Do** let reduced motion show red-pen marks already drawn."
+    ],
+    "donts": [
+      "**Don't** use red for buttons, navigation or decoration; wrong answers are struck through in grey.",
+      "**Don't** use Mali outside red-pen marks, or Mono for headings and prose.",
+      "**Don't** add cartoon mascots, green success buttons, leaderboards or guilt mechanics.",
+      "**Don't** bring back the dark-teal documentation-library look or Lora.",
+      "**Don't** use hard offset shadows; shadows stay soft and navy-tinted.",
+      "**Don't** blur field-experience blocks into cited content; Practice Tint and its caption stay distinct."
+    ]
+  }
+}

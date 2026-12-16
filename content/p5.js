@@ -38,10 +38,10 @@
       "Mô hình tư duy của môn PY giữ nguyên: máy chạy từ trên xuống, phép gán vế phải trước, tên là nhãn dán, trace bằng bảng.",
       "Khối lệnh dùng { } chứ không dùng thụt lề. Thụt lề trong JS chỉ để người đọc; máy nhìn dấu ngoặc.",
       "const: tên không gán lại được (nhưng object/array bên trong vẫn sửa được); let: gán lại được; var: kiểu cũ, gặp thì đọc như let nhưng cẩn thận phạm vi.",
-      "JS chạy ở nhiều nơi: trình duyệt (POS, trang web), Node.js (script, server), Apps Script (Google Sheets), node Code của n8n. Mỗi nơi có thêm các đối tượng riêng.",
+      "JS chạy ở nhiều nơi: trình duyệt (app đơn hàng, trang web), Node.js (script, server), Apps Script (Google Sheets), node Code của n8n. Mỗi nơi có thêm các đối tượng riêng.",
       "Bảng đối chiếu: True/False/None → true/false/null (và undefined); and/or/not → && || !; len(x) → x.length; print → console.log; # → //."
     ],
-    problem: "POS của bạn là HTML + JavaScript + Firestore. Tool hóa đơn là Apps Script, cũng là JavaScript. Node Code trong n8n viết bằng JavaScript. Bạn đã đọc được Python, nhưng mở file JS lại thấy ngoặc nhọn, dấu chấm phẩy, =>, ===, ?. khắp nơi. Tin tốt: khoảng 70% kiến thức đọc code đã có từ môn PY. Môn này chỉ dạy 30% khác biệt, và những bẫy riêng của JS.",
+    problem: "App đơn hàng của bạn là HTML + JavaScript + Firestore. Tool hóa đơn là Apps Script, cũng là JavaScript. Node Code trong n8n viết bằng JavaScript. Bạn đã đọc được Python, nhưng mở file JS lại thấy ngoặc nhọn, dấu chấm phẩy, =>, ===, ?. khắp nơi. Tin tốt: khoảng 70% kiến thức đọc code đã có từ môn PY. Môn này chỉ dạy 30% khác biệt, và những bẫy riêng của JS.",
     concepts: [
       { term: "JavaScript (JS)", vi: "JavaScript", def: "Ngôn ngữ lập trình chạy trong trình duyệt, Node.js, Apps Script và nhiều công cụ khác." },
       { term: "Runtime", vi: "Môi trường chạy", def: "Nơi code JS được thực thi: trình duyệt, Node.js, Apps Script, n8n. Mỗi nơi cung cấp đối tượng riêng." },
@@ -98,7 +98,7 @@ gio = [];              // lỗi: gán lại nhãn</code></pre>
 
 <h3>JS chạy ở đâu: bốn nơi bạn sẽ gặp</h3>
 <div class="table-wrap"><table><thead><tr><th>Nơi chạy</th><th>Ví dụ của bạn</th><th>Có thêm</th></tr></thead><tbody>
-<tr><td>Trình duyệt</td><td>POS (HTML + Firestore)</td><td><code>document</code>, <code>window</code>, DOM (JS.7)</td></tr>
+<tr><td>Trình duyệt</td><td>App đơn hàng (HTML + Firestore)</td><td><code>document</code>, <code>window</code>, DOM (JS.7)</td></tr>
 <tr><td>Node.js</td><td>Script chạy bằng terminal, server, công cụ dòng lệnh</td><td>Đọc ghi file, <code>process.env</code>, npm (JS.7)</td></tr>
 <tr><td>Google Apps Script</td><td>Tool xuất hóa đơn</td><td><code>SpreadsheetApp</code>, <code>GmailApp</code>… (JS.8)</td></tr>
 <tr><td>n8n node Code</td><td>Bước biến đổi dữ liệu trong workflow</td><td><code>$input</code>, item với khóa json (JS.8)</td></tr>
@@ -164,7 +164,7 @@ console.log(\`Tổng: \${tong}\`);   // Tổng: 30000</code></pre>
       "Chỉ có một kiểu số (number) cho cả nguyên và thập phân; có sai số như float. Chuỗi không phải số đổi sang số cho ra NaN, và NaN lan truyền âm thầm.",
       "Đổi kiểu rõ ràng: Number(\"12\"), parseInt(\"12\", 10), String(12). Kiểm tra số hợp lệ bằng Number.isFinite(x)."
     ],
-    problem: "Trong POS, tổng tiền một đơn hiện '3000045000' thay vì 75000. Trong tool khác, một đơn không có giảm giá lại bị coi là có giảm giá. Python sẽ báo lỗi TypeError ở những chỗ này; JavaScript thì lặng lẽ đổi kiểu và chạy tiếp với kết quả sai. Đây là nhóm lỗi phổ biến nhất khi đọc và sửa code JS.",
+    problem: "Trong app đơn hàng, tổng tiền một đơn hiện '3000045000' thay vì 75000. Trong tool khác, một đơn không có giảm giá lại bị coi là có giảm giá. Python sẽ báo lỗi TypeError ở những chỗ này; JavaScript thì lặng lẽ đổi kiểu và chạy tiếp với kết quả sai. Đây là nhóm lỗi phổ biến nhất khi đọc và sửa code JS.",
     concepts: [
       { term: "Type coercion", vi: "Tự đổi kiểu", def: "JS tự chuyển giá trị sang kiểu khác khi phép tính cần, ví dụ số thành chuỗi khi cộng với chuỗi." },
       { term: "Strict equality (===)", vi: "So sánh chặt", def: "So sánh không đổi kiểu: khác kiểu là khác nhau." },
@@ -178,7 +178,7 @@ console.log(\`Tổng: \${tong}\`);   // Tổng: 30000</code></pre>
 <pre><code>"5" + 5        // "55"   dấu + gặp chuỗi thì NỐI chuỗi
 "5" - 2        // 3      dấu - không áp dụng cho chuỗi nên đổi "5" thành số
 "5" * "2"      // 10
-"30000" + 45000          // "3000045000"   ← lỗi tổng tiền ở POS
+"30000" + 45000          // "3000045000"   ← lỗi tổng tiền ở app đơn hàng
 Number("30000") + 45000  // 75000</code></pre>
 <p>Python gặp <code>"5" + 5</code> thì dừng với TypeError (PY.1). JS thì đổi kiểu và chạy tiếp. Giá trị lấy từ ô input HTML, từ query string, từ ô Google Sheets định dạng chữ, từ JSON có số dạng chuỗi đều là chuỗi. Khi đọc một phép cộng trong JS, luôn hỏi: <em>hai vế chắc chắn là số chưa?</em></p>
 
@@ -220,7 +220,7 @@ function f() {}         // f() trả về undefined (Python: None)</code></pre>
 <li><code>parseInt("12k", 10)</code> là 12: đọc phần số ở đầu rồi bỏ phần còn lại. Tiện nhưng có thể che lỗi dữ liệu ("12k" là 12 nghìn hay lỗi gõ?).</li>
 <li><code>Number("")</code> là 0, không phải NaN: ô trống bị coi như số 0.</li>
 </ul>
-<div class="practice"><p>Khi đọc hoặc sửa code tính tiền trong POS, tìm mọi chỗ giá trị đi vào từ bên ngoài (ô input, Firestore, Sheets) và xem nó có được đổi sang số ngay ở cửa vào không, có kiểm tra Number.isFinite không. Đây là nơi bắt được phần lớn lỗi 'tổng tiền kỳ lạ'.</p></div>
+<div class="practice"><p>Khi đọc hoặc sửa code tính tiền trong app đơn hàng, tìm mọi chỗ giá trị đi vào từ bên ngoài (ô input, Firestore, Sheets) và xem nó có được đổi sang số ngay ở cửa vào không, có kiểm tra Number.isFinite không. Đây là nơi bắt được phần lớn lỗi 'tổng tiền kỳ lạ'.</p></div>
 `,
     example: `
 <p><strong>Bài tập: đoán kết quả từng dòng.</strong></p>
@@ -278,7 +278,7 @@ console.log(don.khach.ten);                 // (8)</code></pre>
       "Spread ... trải nội dung ra: { ...sp, gia: 32000 } tạo object mới, chép nông (như .copy() của Python).",
       "Bẫy nhãn dán của PY.2 y nguyên: const b = a không chép; sửa b thì a đổi theo."
     ],
-    problem: "Code POS do AI viết có những dòng như const { items = [], customer } = order; const ten = customer?.name ?? \"Khách lẻ\"; const moi = { ...order, status: \"paid\" };. Viết ngắn và gọn, nhưng nếu không đọc được thì bạn không biết dòng nào có thể cho ra undefined, dòng nào sửa dữ liệu gốc. Đây là cú pháp xuất hiện dày đặc trong code JS hiện đại.",
+    problem: "Code app đơn hàng do AI viết có những dòng như const { items = [], customer } = order; const ten = customer?.name ?? \"Khách lẻ\"; const moi = { ...order, status: \"paid\" };. Viết ngắn và gọn, nhưng nếu không đọc được thì bạn không biết dòng nào có thể cho ra undefined, dòng nào sửa dữ liệu gốc. Đây là cú pháp xuất hiện dày đặc trong code JS hiện đại.",
     concepts: [
       { term: "Object", vi: "Đối tượng", def: "Tập cặp khóa → giá trị, viết { ten: \"Cam\", gia: 30000 }; tương đương dict." },
       { term: "Array", vi: "Mảng", def: "Danh sách có thứ tự, viết [1, 2, 3]; tương đương list." },
@@ -508,7 +508,7 @@ console.log(chay(nhan, 4));        // (6)</code></pre>
       "sort SỬA TẠI CHỖ và mặc định so sánh như chuỗi: [10, 9, 100].sort() ra [10, 100, 9]. Sắp số phải có hàm so sánh (a, b) => a - b.",
       "Đọc chuỗi method từ trái sang phải, mỗi bước một mảng mới, như chuỗi pandas ở PY.5."
     ],
-    problem: "Gần như mọi đoạn xử lý dữ liệu trong JS (POS, n8n, Apps Script) đều là chuỗi filter, map, reduce thay cho vòng for. Một dòng như don.items.filter(i => !i.huy).reduce((t, i) => t + i.sl * i.gia, 0) chứa cả logic tính tiền. Đọc được các method này là đọc được phần lớn logic nghiệp vụ của code JS.",
+    problem: "Gần như mọi đoạn xử lý dữ liệu trong JS (app đơn hàng, n8n, Apps Script) đều là chuỗi filter, map, reduce thay cho vòng for. Một dòng như don.items.filter(i => !i.huy).reduce((t, i) => t + i.sl * i.gia, 0) chứa cả logic tính tiền. Đọc được các method này là đọc được phần lớn logic nghiệp vụ của code JS.",
     concepts: [
       { term: "map", vi: "Ánh xạ", def: "Tạo mảng mới bằng cách áp một hàm lên từng phần tử." },
       { term: "filter", vi: "Lọc", def: "Tạo mảng mới gồm các phần tử mà hàm điều kiện trả về true." },
@@ -621,7 +621,7 @@ console.log(a, b, c, e, f);</code></pre>
       "Lỗi của await bắt bằng try/catch như đồng bộ; với .then thì bắt bằng .catch. Promise không ai bắt lỗi là lỗi bị nuốt.",
       "forEach(async ...) không đợi: dùng for...of với await (tuần tự) hoặc Promise.all (song song)."
     ],
-    problem: "Nút 'Lưu đơn' trong POS: bấm xong hiện 'Đã lưu' nhưng tải lại trang thì đơn không có. Hoặc đơn được lưu nhưng số chứng từ hiện 'undefined'. Hoặc script gọi API báo thành công dù API trả 401. Ba lỗi này cùng một gốc: code bất đồng bộ được đọc và viết như code tuần tự. Đây là phần khác Python nhiều nhất, và quan trọng nhất với POS của bạn.",
+    problem: "Nút 'Lưu đơn' trong app đơn hàng: bấm xong hiện 'Đã lưu' nhưng tải lại trang thì đơn không có. Hoặc đơn được lưu nhưng số chứng từ hiện 'undefined'. Hoặc script gọi API báo thành công dù API trả 401. Ba lỗi này cùng một gốc: code bất đồng bộ được đọc và viết như code tuần tự. Đây là phần khác Python nhiều nhất, và quan trọng nhất với app đơn hàng của bạn.",
     concepts: [
       { term: "Asynchronous", vi: "Bất đồng bộ", def: "Việc bắt đầu bây giờ, kết thúc sau; chương trình không đứng chờ mà làm việc khác." },
       { term: "Promise", vi: "Lời hứa", def: "Đối tượng đại diện cho kết quả (hoặc lỗi) của một việc bất đồng bộ sẽ có sau." },
@@ -692,7 +692,7 @@ for (const d of dsDon) {
 // Song song: gửi hết cùng lúc, đợi tất cả xong
 await Promise.all(dsDon.map(d =&gt; luuDon(d)));</code></pre>
 <p>Tuần tự an toàn hơn với giới hạn tốc độ (API.6) và khi thứ tự quan trọng; song song nhanh hơn. Promise.all thất bại nếu một Promise thất bại, nhưng các việc khác có thể đã xong, nên cần biết cái nào đã lưu (API.7).</p>
-<div class="practice"><p>Với POS: mọi thao tác ghi Firestore (lưu đơn, cấp số chứng từ, trừ kho) phải được await trước khi báo "Đã lưu" và trước khi thao tác tiếp theo dùng kết quả. Khi đọc diff do AI tạo, tìm mọi lời gọi addDoc, setDoc, updateDoc, runTransaction, fetch và kiểm tra có await không.</p></div>
+<div class="practice"><p>Với app đơn hàng: mọi thao tác ghi Firestore (lưu đơn, cấp số chứng từ, trừ kho) phải được await trước khi báo "Đã lưu" và trước khi thao tác tiếp theo dùng kết quả. Khi đọc diff do AI tạo, tìm mọi lời gọi addDoc, setDoc, updateDoc, runTransaction, fetch và kiểm tra có await không.</p></div>
 `,
     example: `
 <p><strong>Bài tập: đoán thứ tự in ra, và tìm lỗi.</strong></p>
@@ -762,7 +762,7 @@ lưu 2</code></pre>
       "Trong trình duyệt, document là cây DOM của trang. querySelector tìm phần tử; addEventListener gắn hàm chạy khi có sự kiện.",
       "innerHTML chèn HTML (nguy cơ XSS nếu chèn dữ liệu người dùng); textContent chèn chữ thuần (an toàn)."
     ],
-    problem: "Mở repo POS hoặc một tool tìm trên GitHub, bạn thấy import { getFirestore } from \"firebase/firestore\", require(\"dotenv\").config(), document.querySelector(\"#btnLuu\").addEventListener(...). Đây là phiên bản JavaScript của câu hỏi 'tên này từ đâu ra?' ở PY.5, cộng thêm một nguồn mới chỉ có ở trình duyệt: trang web chính là một cây đối tượng mà code đọc và sửa.",
+    problem: "Mở repo app đơn hàng hoặc một tool tìm trên GitHub, bạn thấy import { getFirestore } from \"firebase/firestore\", require(\"dotenv\").config(), document.querySelector(\"#btnLuu\").addEventListener(...). Đây là phiên bản JavaScript của câu hỏi 'tên này từ đâu ra?' ở PY.5, cộng thêm một nguồn mới chỉ có ở trình duyệt: trang web chính là một cây đối tượng mà code đọc và sửa.",
     concepts: [
       { term: "ES module", vi: "Module chuẩn ES", def: "Hệ module chuẩn của JS, dùng import và export." },
       { term: "CommonJS", vi: "Module kiểu Node cũ", def: "Hệ module dùng require() và module.exports, phổ biến trong Node trước đây." },
@@ -798,7 +798,7 @@ module.exports = { thanhTien };      // tương đương export</code></pre>
 
 <h3>package.json và node_modules</h3>
 <pre><code>{
-  "name": "pos-huytoan",
+  "name": "app-don-hang",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -833,7 +833,7 @@ o.innerHTML = tenKhach;      // chèn như HTML: nếu tenKhach chứa thẻ scr
 <div class="practice"><p>Khi nhận một repo JS lạ: đọc README → package.json (scripts, dependencies) → file được trỏ tới bởi script "dev"/"start" hoặc thẻ script trong index.html → danh sách addEventListener (với trang) hoặc các route (với server). Đây là PY.8 phiên bản JS.</p></div>
 `,
     example: `
-<p><strong>Bài tập: trả lời các câu hỏi về đoạn code sau (file app.js của một trang POS).</strong></p>
+<p><strong>Bài tập: trả lời các câu hỏi về đoạn code sau (file app.js của một trang của app đơn hàng).</strong></p>
 <pre><code>import { db } from "./firebase-config.js";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { tinhTong } from "./tinh-tien.js";
@@ -893,7 +893,7 @@ document.querySelector("#btnLuu").addEventListener("click", async () =&gt; {
       "Firestore web: getDoc/getDocs/addDoc đều trả Promise, phải await; docSnap.exists() trước khi dùng docSnap.data().",
       "Ba nơi cùng một ngôn ngữ; khác nhau ở đối tượng môi trường cung cấp. Lỗi phần lớn vẫn là các bẫy của JS.2–JS.6."
     ],
-    problem: "Đây là ba nơi bạn thật sự sẽ đọc JS trong công việc: node Code trong workflow n8n, tool hóa đơn Apps Script trên Google Sheets, và code Firestore trong POS. Mỗi nơi có vài quy ước riêng mà không biết thì đọc sai: n8n bọc dữ liệu trong json, Sheets đánh số chỗ từ 0 chỗ từ 1, Firestore trả về 'ảnh chụp' chứ không phải dữ liệu.",
+    problem: "Đây là ba nơi bạn thật sự sẽ đọc JS trong công việc: node Code trong workflow n8n, tool hóa đơn Apps Script trên Google Sheets, và code Firestore trong app đơn hàng. Mỗi nơi có vài quy ước riêng mà không biết thì đọc sai: n8n bọc dữ liệu trong json, Sheets đánh số chỗ từ 0 chỗ từ 1, Firestore trả về 'ảnh chụp' chứ không phải dữ liệu.",
     concepts: [
       { term: "n8n item", vi: "Item của n8n", def: "Một đơn vị dữ liệu đi qua workflow, dạng { json: {...}, binary?: {...} }." },
       { term: "$input", vi: "Đầu vào của node", def: "Đối tượng n8n cung cấp để đọc các item đầu vào của node hiện tại." },
@@ -953,7 +953,7 @@ if (docSnap.exists()) {
 const q = query(collection(db, "cities"), where("capital", "==", true));
 const snap = await getDocs(q);
 snap.forEach(d =&gt; console.log(d.id, d.data()));</code></pre>
-<p>Đọc code Firestore trong POS theo ba câu hỏi:</p>
+<p>Đọc code Firestore trong app đơn hàng theo ba câu hỏi:</p>
 <ul>
 <li><strong>Có await không?</strong> Mọi getDoc, getDocs, addDoc, setDoc, updateDoc, runTransaction đều trả Promise (JS.6).</li>
 <li><strong>Có kiểm tra exists() không?</strong> Thiếu thì <code>docSnap.data().ten</code> sẽ nổ "Cannot read properties of undefined" khi tài liệu không có.</li>
@@ -973,7 +973,7 @@ for (let i = 1; i &lt; data.length; i++) {
   if (data[i][2] &gt; 0) sh.getRange(i, 5).setValue("đã xuất");
 }
 
-// (C) POS: lấy tên khách của đơn
+// (C) app đơn hàng: lấy tên khách của đơn
 const snap = getDoc(doc(db, "orders", maDon));
 document.querySelector("#khach").textContent = snap.data().khach;</code></pre>
 <details><summary><strong>Xem đáp án</strong></summary>
@@ -1153,7 +1153,7 @@ mang (sort mặc định theo chuỗi) = [["BO",8], ["CAM",15], ["Mã hàng","0S
     id: "p5",
     code: "JS",
     title: "Đọc hiểu code JavaScript",
-    intro: "Môn thứ hai của mục Code, học sau môn PY. Không học lại từ đầu: mọi bài đối chiếu với Python và chỉ dạy phần khác (ngoặc nhọn và const/let, == và tự đổi kiểu, undefined, ?. và ??, arrow function và callback, map/filter/reduce/sort, Promise và async/await, module và DOM), rồi áp vào ba nơi bạn thật sự gặp JavaScript: node Code của n8n, Apps Script trên Google Sheets, và Firestore trong POS. Bài cuối đọc và tìm lỗi trong code n8n và Apps Script chạy được nhưng cho kết quả sai. Học theo thứ tự JS.1 → JS.9.",
+    intro: "Môn thứ hai của mục Code, học sau môn PY. Không học lại từ đầu: mọi bài đối chiếu với Python và chỉ dạy phần khác (ngoặc nhọn và const/let, == và tự đổi kiểu, undefined, ?. và ??, arrow function và callback, map/filter/reduce/sort, Promise và async/await, module và DOM), rồi áp vào ba nơi bạn thật sự gặp JavaScript: node Code của n8n, Apps Script trên Google Sheets, và Firestore trong app đơn hàng. Bài cuối đọc và tìm lỗi trong code n8n và Apps Script chạy được nhưng cho kết quả sai. Học theo thứ tự JS.1 → JS.9.",
     checked: "13/12/2026",
     sources: SOURCES,
     lessons: L

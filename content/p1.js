@@ -48,7 +48,7 @@
       "Ba chữ kéo nhau: khóa chặt hơn (C) thường làm khó dùng hơn (A). Security là đánh đổi có chủ đích, không phải càng nhiều càng tốt.",
       "Với dữ liệu tiền, công nợ, tồn kho, Integrity thường là chữ quan trọng nhất."
     ],
-    problem: "Bạn đọc tin \"công ty X bị hack\" mà không biết bị mất cái gì, nghiêm trọng đến đâu, và nó có liên quan gì tới POS của mình. Không có khung phân loại thì mỗi tin là một câu chuyện rời rạc, và bạn không biết nên ưu tiên bảo vệ thứ gì trước.",
+    problem: "Bạn đọc tin \"công ty X bị hack\" mà không biết bị mất cái gì, nghiêm trọng đến đâu, và nó có liên quan gì tới app đơn hàng của mình. Không có khung phân loại thì mỗi tin là một câu chuyện rời rạc, và bạn không biết nên ưu tiên bảo vệ thứ gì trước.",
     concepts: [
       { term: "Adversarial thinking", vi: "Tư duy đối thủ", def: "Nhìn hệ thống bằng con mắt của người muốn phá nó: chỗ nào có thể dùng sai một cách cố ý." },
       { term: "Confidentiality", vi: "Tính bí mật", def: "Chỉ người được phép mới đọc được thông tin." },
@@ -71,7 +71,7 @@
 <p>Integrity có hai nửa mà người mới hay bỏ quên nửa sau: <strong>ngăn</strong> sửa trái phép, và <strong>phát hiện</strong> khi việc sửa đã xảy ra. Không ngăn được hết thì ít nhất phải biết.</p>
 
 <h3>Hai thuộc tính mở rộng</h3>
-<p><strong>Authenticity</strong>: yêu cầu \"chuyển tiền cho nhà cung cấp\" có thật từ giám đốc không? <strong>Non-repudiation</strong>: nhân viên hủy phiếu có chối được không? Microsoft mô tả mối đe dọa <em>Repudiation</em> là khi người dùng chối đã làm một hành động mà hệ thống không chứng minh được điều ngược lại, và non-repudiation là khả năng chống lại việc đó [[ms-stride]]. Đây chính là lý do POS ghi <code>createdBy</code>, <code>createdAt</code>: xem bài <a href="#b4-5">B4.5 Soft delete, archive, audit trail</a>.</p>
+<p><strong>Authenticity</strong>: yêu cầu \"chuyển tiền cho nhà cung cấp\" có thật từ giám đốc không? <strong>Non-repudiation</strong>: nhân viên hủy phiếu có chối được không? Microsoft mô tả mối đe dọa <em>Repudiation</em> là khi người dùng chối đã làm một hành động mà hệ thống không chứng minh được điều ngược lại, và non-repudiation là khả năng chống lại việc đó [[ms-stride]]. Đây chính là lý do app đơn hàng ghi <code>createdBy</code>, <code>createdAt</code>: xem bài <a href="#b4-5">B4.5 Soft delete, archive, audit trail</a>.</p>
 
 <h3>CIA là công cụ phân loại</h3>
 <p>Gặp bất kỳ sự cố nào, câu hỏi đầu tiên là: <em>nó phá chữ nào?</em></p>
@@ -91,14 +91,14 @@
 <div class="practice"><p>Khi đọc tin an ninh, tập thói quen viết một dòng: <em>\"Phá chữ __, đi qua cửa __, lớp __ lẽ ra phải chặn.\"</em> Sau 10 tin, bạn sẽ thấy cùng vài cửa lặp đi lặp lại. Đó là 80/20 trong thực tế.</p></div>
 `,
     example: `
-<p><strong>Bài tập: xếp chữ CIA cho từng tình huống ở POS, rồi chọn chữ quan trọng nhất.</strong></p>
+<p><strong>Bài tập: xếp chữ CIA cho từng tình huống ở app đơn hàng, rồi chọn chữ quan trọng nhất.</strong></p>
 <ol>
 <li>Nhân viên quầy mở được báo cáo lãi lỗ của cả công ty.</li>
 <li>Hai người bấm \"tạo đơn\" cùng lúc, hai đơn nhận cùng một số chứng từ.</li>
-<li>Firebase hết hạn mức miễn phí giữa giờ bán, POS không ghi được đơn.</li>
+<li>Firebase hết hạn mức miễn phí giữa giờ bán, app đơn hàng không ghi được đơn.</li>
 <li>Một phiếu thu bị xóa, không ai biết ai xóa.</li>
 </ol>
-<p><em>Đáp án:</em> (1) C. (2) I: số chứng từ phải duy nhất; cách chặn là cấp số bằng transaction, xem <a href="#b7-4">B7.4</a>. (3) A. (4) I + Non-repudiation: chặn xóa, chỉ cho hủy, có ghi người hủy. Chữ quan trọng nhất cho POS là <strong>I</strong>, vì mọi con số kế toán sau này đều đứng trên nó: dữ liệu lộ là chuyện xấu, nhưng dữ liệu sai mà không ai biết thì cả báo cáo lẫn đối soát đều sai theo.</p>
+<p><em>Đáp án:</em> (1) C. (2) I: số chứng từ phải duy nhất; cách chặn là cấp số bằng transaction, xem <a href="#b7-4">B7.4</a>. (3) A. (4) I + Non-repudiation: chặn xóa, chỉ cho hủy, có ghi người hủy. Chữ quan trọng nhất cho app đơn hàng là <strong>I</strong>, vì mọi con số kế toán sau này đều đứng trên nó: dữ liệu lộ là chuyện xấu, nhưng dữ liệu sai mà không ai biết thì cả báo cáo lẫn đối soát đều sai theo.</p>
 `,
     mistakes: [
       "Nghĩ security chỉ là \"chống hacker xem trộm\" (chỉ chữ C), bỏ quên sửa trái phép (I) và mất dịch vụ (A).",
@@ -163,7 +163,7 @@
 
 <h3>STRIDE: checklist cho câu hỏi số 2</h3>
 <p>Microsoft mô tả sáu nhóm mối đe dọa [[ms-stride]]. Mỗi nhóm khớp với một thuộc tính ở CS.1:</p>
-<div class="table-wrap"><table><thead><tr><th>Nhóm</th><th>Nghĩa</th><th>Phá thuộc tính</th><th>Ví dụ ở POS</th></tr></thead><tbody>
+<div class="table-wrap"><table><thead><tr><th>Nhóm</th><th>Nghĩa</th><th>Phá thuộc tính</th><th>Ví dụ ở app đơn hàng</th></tr></thead><tbody>
 <tr><td><strong>S</strong>poofing</td><td>Dùng thông tin đăng nhập của người khác</td><td>Authenticity</td><td>Dùng tài khoản của đồng nghiệp</td></tr>
 <tr><td><strong>T</strong>ampering</td><td>Sửa dữ liệu trái phép, kể cả khi đang truyền</td><td>Integrity</td><td>Sửa số tiền đơn cũ</td></tr>
 <tr><td><strong>R</strong>epudiation</td><td>Làm rồi chối, hệ thống không chứng minh được</td><td>Non-repudiation</td><td>Xóa phiếu không để dấu vết</td></tr>
@@ -227,7 +227,7 @@
       "MFA chặn phần lớn việc dùng mật khẩu bị lộ. Mã OTP và SMS vẫn bị lừa được; passkey/FIDO chống phishing tốt nhất.",
       "Sau khi đăng nhập, ai cầm token phiên là được coi là bạn: bảo vệ token như bảo vệ mật khẩu."
     ],
-    problem: "POS dùng email + mật khẩu. Một nhân viên dùng cùng mật khẩu đó cho Facebook và một trang mua sắm. Trang mua sắm bị lộ dữ liệu. Không ai trong công ty làm sai gì trên POS, vậy mà tài khoản POS vẫn có thể bị người lạ đăng nhập.",
+    problem: "App đơn hàng dùng email + mật khẩu. Một nhân viên dùng cùng mật khẩu đó cho Facebook và một trang mua sắm. Trang mua sắm bị lộ dữ liệu. Không ai trong công ty làm sai gì trên app đơn hàng, vậy mà tài khoản app đơn hàng vẫn có thể bị người lạ đăng nhập.",
     concepts: [
       { term: "Authentication (AuthN)", vi: "Xác thực", def: "Quá trình chứng minh danh tính: bạn có đúng là người bạn nói không." },
       { term: "Authentication factor", vi: "Yếu tố xác thực", def: "Thứ dùng để chứng minh danh tính: thứ bạn biết, thứ bạn có, thứ bạn là." },
@@ -242,7 +242,7 @@
 <p>CISA mô tả MFA là đòi từ hai yếu tố trở lên: thứ bạn <strong>biết</strong> (mật khẩu, PIN), thứ bạn <strong>có</strong> (ứng dụng xác thực, tin nhắn xác nhận), thứ bạn <strong>là</strong> (vân tay, khuôn mặt) [[cisa-mfa]]. Hai mật khẩu không phải MFA, vì cùng một loại: lộ được cái này thì cũng lộ được cái kia theo cùng một cách.</p>
 
 <h3>Vì sao mật khẩu là điểm yếu số một</h3>
-<p>Ví dụ đời thường: bạn dùng <em>một</em> chìa khóa cho nhà, xe, tủ ở công ty và hộp thư. Đánh rơi chìa ở quán cafe thì mọi ổ khóa cùng mất. Người dùng làm đúng như vậy với mật khẩu. Trang nhỏ nào đó bị lộ, kẻ xấu cầm danh sách đi thử ở Gmail, Facebook, ngân hàng, POS: đó là <strong>credential stuffing</strong>. OWASP Top 10:2025 vẫn giữ nhóm <em>Authentication Failures</em> trong danh sách mười rủi ro lớn nhất của ứng dụng web [[owasp-top10]].</p>
+<p>Ví dụ đời thường: bạn dùng <em>một</em> chìa khóa cho nhà, xe, tủ ở công ty và hộp thư. Đánh rơi chìa ở quán cafe thì mọi ổ khóa cùng mất. Người dùng làm đúng như vậy với mật khẩu. Trang nhỏ nào đó bị lộ, kẻ xấu cầm danh sách đi thử ở Gmail, Facebook, ngân hàng, app đơn hàng: đó là <strong>credential stuffing</strong>. OWASP Top 10:2025 vẫn giữ nhóm <em>Authentication Failures</em> trong danh sách mười rủi ro lớn nhất của ứng dụng web [[owasp-top10]].</p>
 
 <h3>Quy tắc mật khẩu hiện đại (khác nhiều so với 10 năm trước)</h3>
 <p>Hướng dẫn NIST SP 800-63B bản sửa đổi 4 đảo ngược nhiều thói quen cũ [[nist-63b]]:</p>
@@ -265,7 +265,7 @@
 <h3>Sau đăng nhập: token phiên</h3>
 <p>Hệ thống không hỏi mật khẩu ở mỗi thao tác mà cấp cho bạn một <strong>token</strong>, giống vòng đeo tay ở công viên nước: đeo vòng thì vào mọi khu, không ai hỏi vé nữa. Ai lấy được vòng thì cũng vào được. Vì vậy: có hạn token, có nút đăng xuất (đăng xuất ở mọi thiết bị khi nghi ngờ), không dán token hay đường dẫn có chứa token vào chat, và trong ứng dụng không ghi token vào log (xem CS.9).</p>
 
-<h3>Áp vào POS và tài khoản của công ty</h3>
+<h3>Áp vào app đơn hàng và tài khoản của công ty</h3>
 <ul>
 <li><strong>Tắt đăng ký</strong> trên Firebase Auth: đóng cửa cho người lạ tự tạo tài khoản. Đây là việc AuthN; phân quyền là bài CS.4.</li>
 <li>Bật MFA (ưu tiên passkey hoặc ứng dụng xác thực) cho các tài khoản \"chìa khóa tổng\": Google chủ sở hữu project Firebase, GitHub, email kế toán, ngân hàng.</li>
@@ -282,7 +282,7 @@
 <p><em>Đáp án:</em> Sai cả bốn dòng. Nếu mật khẩu là yếu tố duy nhất thì phải tối thiểu 15 ký tự; không được ép trộn ký tự; không được ép đổi định kỳ (chỉ đổi khi có dấu hiệu lộ); phải chặn mật khẩu nằm trong danh sách đã lộ. Sửa thành: câu mật khẩu dài, trình quản lý mật khẩu, MFA cho mọi tài khoản quan trọng, đổi ngay khi có tin bị lộ.</p>
 `,
     mistakes: [
-      "Dùng chung một tài khoản POS cho cả ca, nên không biết ai làm gì.",
+      "Dùng chung một tài khoản app đơn hàng cho cả ca, nên không biết ai làm gì.",
       "Ép đổi mật khẩu 90 ngày một lần và ép trộn ký tự, khiến mật khẩu dễ đoán hơn.",
       "Nghĩ có OTP là an toàn tuyệt đối; trang giả vẫn hỏi được OTP.",
       "Không bật MFA cho email chính, trong khi email đó reset được mọi tài khoản khác.",
@@ -311,7 +311,7 @@
       "Máy cũng là \"người dùng\": service account, script, token workflow, AI agent đều cần quyền tối thiểu và có người chịu trách nhiệm.",
       "Tách nhiệm vụ: người tạo và người duyệt việc quan trọng phải khác nhau, cả trong nghiệp vụ lẫn trong code (người viết Rules không tự đưa lên production)."
     ],
-    problem: "Rules của POS đã viết đúng theo vai trò. Sáu tháng sau: một thu ngân chuyển sang làm kho nhưng vẫn giữ quyền thu ngân; một người đã nghỉ vẫn còn tài khoản; một script Apps Script dùng tài khoản của giám đốc để ghi dữ liệu. Không ai sửa Rules, nhưng quyền thực tế đã khác hẳn bản thiết kế.",
+    problem: "Rules của app đơn hàng đã viết đúng theo vai trò. Sáu tháng sau: một thu ngân chuyển sang làm kho nhưng vẫn giữ quyền thu ngân; một người đã nghỉ vẫn còn tài khoản; một script Apps Script dùng tài khoản của giám đốc để ghi dữ liệu. Không ai sửa Rules, nhưng quyền thực tế đã khác hẳn bản thiết kế.",
     concepts: [
       { term: "Horizontal / Vertical access control", vi: "Phân quyền ngang / dọc", def: "Ngang: giữa những người cùng cấp (dữ liệu của ai người nấy). Dọc: giữa các cấp (việc của ai người nấy)." },
       { term: "Privilege creep", vi: "Quyền phình dần", def: "Một người tích lũy quyền qua các lần đổi việc mà không bị thu lại quyền cũ." },
@@ -422,7 +422,7 @@
 <h3>Một kiểu injection gần với việc của bạn: công thức bảng tính</h3>
 <p>OWASP mô tả <em>CSV Injection</em> (còn gọi là Formula Injection): xảy ra khi dữ liệu không tin cậy được đưa vào file CSV, và bảng tính như Excel hiểu ô bắt đầu bằng <code>=</code> là công thức. Hậu quả có thể là lợi dụng lỗ hổng phần mềm bảng tính, lợi dụng người dùng bỏ qua cảnh báo an ninh, hoặc rút dữ liệu từ bảng tính đang mở [[owasp-csv]].</p>
 <p>Ký tự nguy hiểm ở đầu ô gồm <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, cùng tab và ký tự xuống dòng [[owasp-csv]]. Cách giảm: không để ô nào bắt đầu bằng các ký tự này, hoặc làm sạch từng trường (bọc trong ngoặc kép, thêm dấu nháy đơn ở đầu, escape dấu ngoặc kép bên trong). OWASP cũng cảnh báo Excel có thể bỏ dấu nháy khi lưu rồi mở lại, làm công thức sống lại, và không có cách nào đúng cho mọi ứng dụng [[owasp-csv]].</p>
-<p>Áp vào việc thật: POS xuất danh sách công nợ ra CSV cho kế toán; nếu tên khách hoặc ghi chú bắt đầu bằng <code>=</code>, khi mở trong Excel nó có thể chạy như công thức. Lưu ý dấu <code>-</code> đứng đầu: số âm hợp lệ cũng bắt đầu bằng nó, nên chỉ làm sạch các cột chữ, không làm sạch cột số.</p>
+<p>Áp vào việc thật: app đơn hàng xuất danh sách công nợ ra CSV cho kế toán; nếu tên khách hoặc ghi chú bắt đầu bằng <code>=</code>, khi mở trong Excel nó có thể chạy như công thức. Lưu ý dấu <code>-</code> đứng đầu: số âm hợp lệ cũng bắt đầu bằng nó, nên chỉ làm sạch các cột chữ, không làm sạch cột số.</p>
 
 <h3>Vẽ ranh giới tin cậy cho hệ thống của bạn</h3>
 <p>Lấy sơ đồ hệ thống, tô màu vùng chỉ bạn viết được (Rules, code server, cấu hình). Mọi mũi tên đi <em>từ ngoài vào trong</em> là một ranh giới. Với mỗi ranh giới, trả lời: <em>ai viết được nguồn này? dữ liệu sẽ đi vào bộ thông dịch nào?</em></p>
@@ -432,9 +432,9 @@
 <p><strong>Bài tập: liệt kê các ranh giới tin cậy trong hệ thống của bạn và bộ thông dịch ở phía sau mỗi cái.</strong></p>
 <p><em>Đáp án gợi ý:</em></p>
 <div class="table-wrap"><table><thead><tr><th>Nguồn (ai viết được)</th><th>Đi vào</th><th>Rủi ro</th><th>Chữa</th></tr></thead><tbody>
-<tr><td>Form POS (nhân viên, hoặc ai có tài khoản)</td><td>Firestore → trình duyệt người khác</td><td>Ghi trái phép; XSS lưu trữ</td><td>Rules kiểm kiểu, khoảng giá trị; hiển thị bằng <code>textContent</code></td></tr>
+<tr><td>Form trong app đơn hàng (nhân viên, hoặc ai có tài khoản)</td><td>Firestore → trình duyệt người khác</td><td>Ghi trái phép; XSS lưu trữ</td><td>Rules kiểm kiểu, khoảng giá trị; hiển thị bằng <code>textContent</code></td></tr>
 <tr><td>File Excel nhà cung cấp gửi</td><td>Apps Script → Google Sheet</td><td>Công thức lạ trong ô</td><td>Đọc giá trị, không đọc công thức; kiểm kiểu từng cột</td></tr>
-<tr><td>Tên khách, ghi chú trong POS</td><td>File CSV công nợ → Excel</td><td>Formula injection</td><td>Làm sạch cột chữ khi xuất</td></tr>
+<tr><td>Tên khách, ghi chú trong app đơn hàng</td><td>File CSV công nợ → Excel</td><td>Formula injection</td><td>Làm sạch cột chữ khi xuất</td></tr>
 <tr><td>Bình luận Facebook</td><td>Prompt của AI soạn trả lời</td><td>Prompt injection</td><td>AI chỉ soạn nháp, người duyệt (CS.11)</td></tr>
 </tbody></table></div>
 `,
@@ -709,7 +709,7 @@
       "Thiết kế phát hiện từ nghiệp vụ: \"nếu có người lạm dụng, dấu vết hiện ở con số nào?\", rồi làm một tín hiệu cho đúng con số đó.",
       "Mỗi cảnh báo cần đủ bốn phần: tín hiệu, ngưỡng, người nhận, việc phải làm khi nhận. Thiếu phần cuối thì cảnh báo thành tiếng ồn."
     ],
-    problem: "POS đã ghi createdBy, cancelledBy, đã có audit log, đã đối soát cuối tháng. Nhưng một nhân viên hủy và tạo lại phiếu với số tiền thấp hơn mỗi ngày một ít. Log ghi đủ mọi thứ, chỉ là không ai đặt câu hỏi nào lên log đó, nên ba tháng sau mới lộ khi đối soát lệch.",
+    problem: "App đơn hàng đã ghi createdBy, cancelledBy, đã có audit log, đã đối soát cuối tháng. Nhưng một nhân viên hủy và tạo lại phiếu với số tiền thấp hơn mỗi ngày một ít. Log ghi đủ mọi thứ, chỉ là không ai đặt câu hỏi nào lên log đó, nên ba tháng sau mới lộ khi đối soát lệch.",
     concepts: [
       { term: "Assume breach", vi: "Giả định đã bị xâm nhập", def: "Thiết kế như thể kẻ xấu sẽ vào được, tập trung vào giới hạn thiệt hại và phát hiện sớm." },
       { term: "Detection", vi: "Phát hiện", def: "Tìm và phân tích dấu hiệu tấn công hoặc lạm dụng (chức năng Detect của NIST CSF)." },
@@ -824,7 +824,7 @@
 <ol>
 <li><strong>Ai được gọi đầu tiên</strong>, số điện thoại (in ra, không chỉ lưu trong máy có thể đã nhiễm).</li>
 <li><strong>Ai khóa gì:</strong> tài khoản Google chủ, Firebase, ngân hàng, Zalo công việc.</li>
-<li><strong>Bán hàng bằng gì</strong> khi POS chết: sổ tay quầy, mẫu phiếu giấy, ai nhập lại sau.</li>
+<li><strong>Bán hàng bằng gì</strong> khi app đơn hàng chết: sổ tay quầy, mẫu phiếu giấy, ai nhập lại sau.</li>
 <li><strong>Liên lạc qua kênh nào:</strong> CISA khuyên dùng kênh ngoài (ví dụ gọi điện) trong lúc xử lý, để kẻ tấn công không biết mình đã bị phát hiện [[cisa-ransom]]. Nghi Zalo hay email bị chiếm thì đừng bàn kế hoạch qua chính kênh đó.</li>
 </ol>
 <p>Ba bước đầu khi gặp ransomware theo CISA: xác định và <strong>cô lập</strong> hệ thống bị ảnh hưởng (chưa làm được thì rút dây mạng hoặc ngắt wifi), <strong>phân loại</strong> hệ thống để khôi phục theo thứ tự quan trọng, rồi <strong>xem lại log</strong> tìm dấu hiệu xâm nhập từ trước. Tắt nguồn là biện pháp cuối, vì có thể mất bằng chứng trong bộ nhớ [[cisa-ransom]].</p>
@@ -832,7 +832,7 @@
 `,
     example: `
 <p><strong>Bài tập tổng hợp (capstone): đi một vụ việc qua cả môn.</strong></p>
-<p>Tình huống: nhân viên nhận tin \"từ Google\" báo tài khoản sắp bị khóa, bấm link và đăng nhập vào trang giả. Kẻ xấu dùng tài khoản đó vào POS, sửa và xóa đơn. Điền bảng: mỗi bài trong môn, lớp nào lẽ ra chặn hoặc phát hiện được?</p>
+<p>Tình huống: nhân viên nhận tin \"từ Google\" báo tài khoản sắp bị khóa, bấm link và đăng nhập vào trang giả. Kẻ xấu dùng tài khoản đó vào app đơn hàng, sửa và xóa đơn. Điền bảng: mỗi bài trong môn, lớp nào lẽ ra chặn hoặc phát hiện được?</p>
 <div class="table-wrap"><table><thead><tr><th>Bài</th><th>Trong vụ này</th></tr></thead><tbody>
 <tr><td>CS.1 CIA</td><td>Phá I (sửa đơn), A nếu xóa, C nếu tải dữ liệu khách.</td></tr>
 <tr><td>CS.2 Rủi ro</td><td>Tấn công hàng loạt, không nhắm riêng ai.</td></tr>

@@ -4,7 +4,7 @@ LMS.addModule({
   id: "d1",
   code: "D1",
   title: "Build case và portfolio từng bước",
-  intro: "Tám bước biến việc thật bạn đang làm (tool hóa đơn, đối soát bán hàng, POS, báo cáo trang trại, workflow marketing) thành 3–5 case study có bằng chứng, rồi lắp thành portfolio để ứng tuyển việc AI automation remote và nhận freelance. Không mở dự án mới: case được \"thu hoạch\" từ dự án đang chạy. Làm lần lượt D1.1 → D1.8; mỗi bài có template dùng ngay.",
+  intro: "Tám bước biến việc thật bạn đang làm (tool hóa đơn, đối soát bán hàng, app đơn hàng, báo cáo trang trại, workflow marketing) thành 3–5 case study có bằng chứng, rồi lắp thành portfolio để ứng tuyển việc AI automation remote và nhận freelance. Không mở dự án mới: case được \"thu hoạch\" từ dự án đang chạy. Làm lần lượt D1.1 → D1.8; mỗi bài có template dùng ngay.",
   checked: "13/12/2026",
 
   sources: {
@@ -39,7 +39,7 @@ LMS.addModule({
         "Với nghề AI automation, thứ khó giả nhất là: số liệu trước/sau, chỗ người duyệt, cách xử lý lỗi, và việc bạn hiểu code AI viết.",
         "Case thật từ doanh nghiệp gia đình có giá trị hơn demo đồ chơi, miễn là đã ẩn danh và được phép."
       ],
-      problem: "Bạn đã làm nhiều việc thật (tool hóa đơn giảm từ 1h10 xuống 20 phút, đối soát bán hàng tự động, POS có cổng an toàn), nhưng nhà tuyển dụng nước ngoài không nhìn thấy chúng. CV một dòng \"built automation tools\" không ai tin. Cần biến việc đã làm thành bằng chứng người lạ đọc 2 phút là hiểu và tin.",
+      problem: "Bạn đã làm nhiều việc thật (tool hóa đơn giảm từ 1h10 xuống 20 phút, đối soát bán hàng tự động, app đơn hàng có cổng an toàn), nhưng nhà tuyển dụng nước ngoài không nhìn thấy chúng. CV một dòng \"built automation tools\" không ai tin. Cần biến việc đã làm thành bằng chứng người lạ đọc 2 phút là hiểu và tin.",
       concepts: [
         { term: "Portfolio", vi: "Hồ sơ năng lực", def: "Tập hợp có chọn lọc các sản phẩm và câu chuyện công việc, chứng minh bạn làm được việc người tuyển cần." },
         { term: "Case study", vi: "Nghiên cứu tình huống", def: "Bài kể một dự án: bối cảnh, vấn đề, cách làm, quyết định, kết quả, bài học." },
@@ -121,7 +121,7 @@ LMS.addModule({
         "Mỗi case viết ngay một câu \"headline\": làm gì cho ai, kết quả bao nhiêu.",
         "Case chưa đủ số liệu thì đưa vào danh sách \"đang thu bằng chứng\" (D1.3), không bịa số."
       ],
-      problem: "Bạn có quá nhiều mảnh: Apps Script hóa đơn, POS Firestore, skill đối soát Zalo → Sổ ghi chép, báo cáo lãi lỗ trang trại, workflow marketing Facebook, OCR đã dừng. Làm hết thành case thì không bao giờ xong; chọn theo cảm tính thì dễ chọn cái đẹp nhưng không khớp việc muốn xin.",
+      problem: "Bạn có quá nhiều mảnh: Apps Script hóa đơn, app đơn hàng (Firestore), skill đối soát Zalo → Sổ ghi chép, báo cáo lãi lỗ trang trại, workflow marketing Facebook, OCR đã dừng. Làm hết thành case thì không bao giờ xong; chọn theo cảm tính thì dễ chọn cái đẹp nhưng không khớp việc muốn xin.",
       concepts: [
         { term: "Project inventory", vi: "Bảng kiểm kê dự án", def: "Danh sách mọi việc đã làm, kèm thông tin để so sánh và chọn." },
         { term: "Selection matrix", vi: "Ma trận chấm điểm", def: "Bảng chấm các lựa chọn theo cùng tiêu chí để chọn khách quan hơn." },
@@ -145,7 +145,7 @@ LMS.addModule({
 <tbody>
 <tr><td>Tự động xuất hóa đơn (Sheets + Apps Script)</td><td>Automation nghiệp vụ, đo được thời gian</td><td>Đã có số 70 → 20 phút; chạm dữ liệu công ty → bắt buộc ẩn danh, dùng dữ liệu giả</td></tr>
 <tr><td>Đối soát bán hàng bằng AI skill (Zalo → Sổ ghi chép)</td><td>AI agent, dữ liệu không cấu trúc, đối chiếu</td><td>Case AI mạnh nhất; cần đo: thời gian, số lệch phát hiện</td></tr>
-<tr><td>POS sổ bán hàng (Firestore) + cổng an toàn</td><td>App có database, phân quyền, toàn vẹn dữ liệu</td><td>Kể phần rules, transaction, không xóa chứng từ</td></tr>
+<tr><td>app đơn hàng (Firestore) + cổng an toàn</td><td>App có database, phân quyền, toàn vẹn dữ liệu</td><td>Kể phần rules, transaction, không xóa chứng từ</td></tr>
 <tr><td>Workflow marketing Facebook có người duyệt</td><td>Workflow n8n/Make, human-in-the-loop</td><td>Còn đang khám phá — để sau khi có kết quả</td></tr>
 <tr><td>Báo cáo lãi lỗ trang trại theo tháng</td><td>Data pipeline, quy ước tính</td><td>Tốt cho hướng data; tách phiên thu thập/báo cáo là điểm hay</td></tr>
 <tr><td>OCR sổ tay (đã dừng)</td><td>Đánh giá, biết dừng</td><td>Viết ngắn dạng \"what I learned\"</td></tr>
@@ -153,7 +153,7 @@ LMS.addModule({
 
 <div class="practice">
 <h4>Bộ 3 gợi ý cho việc AI automation remote</h4>
-<p>(1) Đối soát bán hàng bằng AI — chứng minh AI + kiểm soát; (2) Tự động hóa đơn — chứng minh tác động đo được; (3) POS có cổng an toàn — chứng minh nền hệ thống và dữ liệu. Thứ tư (sau): workflow marketing khi có số liệu. Ba case này đều là việc đang chạy, nên làm portfolio không vi phạm quy tắc tối đa 2 dự án: bạn chỉ <em>ghi chép</em> thêm, không build thêm.</p>
+<p>(1) Đối soát bán hàng bằng AI — chứng minh AI + kiểm soát; (2) Tự động hóa đơn — chứng minh tác động đo được; (3) app đơn hàng có cổng an toàn — chứng minh nền hệ thống và dữ liệu. Thứ tư (sau): workflow marketing khi có số liệu. Ba case này đều là việc đang chạy, nên làm portfolio không vi phạm quy tắc tối đa 2 dự án: bạn chỉ <em>ghi chép</em> thêm, không build thêm.</p>
 </div>
 `,
       example: `
@@ -593,7 +593,7 @@ Limitations: [what still needs a human, what can break]
 <thead><tr><th>Loại</th><th>Hợp với</th><th>Công sức</th></tr></thead>
 <tbody>
 <tr><td>Video quay màn hình 2–3 phút</td><td>Mọi case, nhất là case chạy trong Sheets/Zalo</td><td>Thấp</td></tr>
-<tr><td>Demo bấm thử (trang tĩnh + dữ liệu giả)</td><td>POS, dashboard đối soát</td><td>Trung bình</td></tr>
+<tr><td>Demo bấm thử (trang tĩnh + dữ liệu giả)</td><td>App đơn hàng, dashboard đối soát</td><td>Trung bình</td></tr>
 <tr><td>Repo chạy được + README</td><td>Script Python/Apps Script, workflow n8n (xuất JSON)</td><td>Trung bình</td></tr>
 </tbody></table></div>
 <p>Upwork cho phép gắn ảnh, video, tài liệu, hoặc nhúng link tới nơi lưu khác cho mỗi mục portfolio [[upwork-guide]] — nên video và repo dùng lại được ở mọi nơi.</p>
