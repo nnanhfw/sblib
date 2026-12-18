@@ -296,6 +296,11 @@ Ordering, find-the-bug and matching exercises sit in 16px white cards. Rows and 
 ### Inputs
 Paper well, Strong Rule border, 10px radius, 9px 11px padding, inherited Lexend; textareas start at 110px and resize vertically. Focus uses the global 2.5px Learner Blue outline offset 2px.
 
+### Report card (Phiếu điểm)
+A torn-out notebook page on a solid desk: the main pane drops its grid and margin rule for Desk (#3567a8; night #0a1226), and one sheet (max 820px) lies on it with ragged left and bottom edges drawn in SVG to fit its content. The sheet stays light in both themes (#ffffff; night #eceff7), the one exception to the Same Notebook at Night Rule, so it always contrasts with the desk. Content sits directly on the paper, divided by ruled lines, with no cards inside. The average is circled in red pen; grades in tables are red, ungraded cells are a plain dash.
+
+Grades (0 to 10) are separate from points: "điểm tích lũy" raises the level, "điểm" is a grade. Path stops carry the lesson's grade in a red circle, or a plain tick when ungraded.
+
 ### Toasts
 Bottom-right white sheets with a Red Rule border and toast float; the point award is written in Mali 700 Red Pen. They rise in over 0.45s.
 
